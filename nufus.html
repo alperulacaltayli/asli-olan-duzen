@@ -53,39 +53,36 @@
   </div>
   <h2 class="section-title">Dönemsel <span>istatistik tablosu</span></h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>Yıl</th><th>Dünya nüfusu</th><th>Türk</th><th>Melez Türk</th><th>Aryan Alman</th><th>Melez Alman</th><th>Rum</th><th>Rus</th><th>Ermeni</th><th>Bulgar</th><th>İngiliz</th></tr></thead>
+    <thead><tr><th>Yıl</th><th>Dünya nüfusu</th><th>Türk</th><th>Melez Türk</th><th>Aryan Alman</th><th>Melez Alman</th><th>Rum</th><th>Rus</th><th>Ermeni</th><th>Bulgar</th><th>İngiliz</th><th>Yahudi</th><th>Amerikalı</th></tr></thead>
     <tbody id="population-table"></tbody>
   </table></div>
-  <h2 class="section-title"><span>Tahmini nüfus</span></h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Topluluk</th><th>1938 nüfusu</th><th>1985 tahmini nüfus · iki imparatorluğun ortak tahmini</th></tr></thead>
-    <tbody>
-      <tr><td>Yahudi</td><td>17,2 milyon</td><td>2.300 kişi</td></tr>
-      <tr><td>Amerikalılar</td><td>—</td><td>300–400 kişi</td></tr>
-    </tbody>
-  </table></div>
+  
 </main>
 <footer class="footer"><div class="shell">ASLI OLAN DÜZEN / DEMOGRAFİK ARŞİV / AOD—1985</div></footer>
 <script>
 (() => {
   const data = [
-    {year:1938,total:2.30,turk:65,mixedTurk:8,aryanGerman:80,mixedGerman:5,rum:18,russian:170,armenian:4,bulgarian:6,english:35},
-    {year:1945,total:2.48,turk:72,mixedTurk:11,aryanGerman:88,mixedGerman:7,rum:16,russian:150,armenian:3.5,bulgarian:5,english:30},
-    {year:1955,total:2.86,turk:94,mixedTurk:16,aryanGerman:105,mixedGerman:10,rum:12,russian:110,armenian:2.8,bulgarian:3.5,english:22},
-    {year:1965,total:3.34,turk:121,mixedTurk:23,aryanGerman:123,mixedGerman:14,rum:7,russian:65,armenian:1.5,bulgarian:1.8,english:12},
-    {year:1975,total:3.98,turk:153,mixedTurk:33,aryanGerman:145,mixedGerman:19,rum:2.5,russian:20,armenian:0.5,bulgarian:0.4,english:3},
-    {year:1985,total:4.65,turk:190,mixedTurk:45,aryanGerman:168,mixedGerman:24,rum:0,russian:0,armenian:0,bulgarian:0,english:0}
+    {year:1938,total:2.30,turk:65,mixedTurk:8,aryanGerman:80,mixedGerman:5,rum:18,russian:170,armenian:4,bulgarian:6,english:35,jewish:17.2,american:129.825},
+    {year:1945,total:2.48,turk:72,mixedTurk:11,aryanGerman:88,mixedGerman:7,rum:16,russian:150,armenian:3.5,bulgarian:5,english:30,jewish:11.0,american:139.928},
+    {year:1955,total:2.86,turk:94,mixedTurk:16,aryanGerman:105,mixedGerman:10,rum:12,russian:110,armenian:2.8,bulgarian:3.5,english:22,jewish:11.7,american:165.931},
+    {year:1965,total:3.34,turk:121,mixedTurk:23,aryanGerman:123,mixedGerman:14,rum:7,russian:65,armenian:1.5,bulgarian:1.8,english:12,jewish:12.4,american:194.303},
+    {year:1975,total:3.98,turk:153,mixedTurk:33,aryanGerman:145,mixedGerman:19,rum:2.5,russian:20,armenian:0.5,bulgarian:0.4,english:3,jewish:12.7,american:215.973},
+    {year:1985,total:4.65,turk:190,mixedTurk:45,aryanGerman:168,mixedGerman:24,rum:0,russian:0,armenian:0,bulgarian:0,english:0,jewish:0.0023,american:0.00035}
   ];
   const groups = [
     ["Türk","turk","#c5a36f"],["Melez Türk","mixedTurk","#b58e9c"],
     ["Aryan Alman","aryanGerman","#8fa9b8"],["Melez Alman","mixedGerman","#a6a18a"],
     ["Rum","rum","#b58e9c"],["Rus","russian","#8eaaa0"],
     ["Ermeni","armenian","#c08c72"],["Bulgar","bulgarian","#9b9ac0"],
-    ["İngiliz","english","#b6a06e"]
+    ["İngiliz","english","#b6a06e"],["Yahudi","jewish","#a88eae"],["Amerikalı","american","#9ba8b8"]
   ];
   const range=document.getElementById("year-range"),yearOut=document.getElementById("year-output"),totalOut=document.getElementById("world-total"),list=document.getElementById("stat-list"),table=document.getElementById("population-table");
   const fmt=(n,d=1)=>n.toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d});
-  const display=(key,value)=>fmt(value,1)+" mn";
+  const display=(key,value,year)=>{
+    if(year===1985 && key==="jewish") return "2.300 kişi (tahmini)";
+    if(year===1985 && key==="american") return "300–400 kişi (tahmini)";
+    return fmt(value,3)+" mn";
+  };
   const render=(index)=>{
     const item=data[index];yearOut.textContent=item.year;totalOut.innerHTML=fmt(item.total,2)+' <small>milyar kişi</small>';
     list.innerHTML=groups.filter(([,key])=>item[key]>0).map(([label,key,color])=>{
@@ -94,8 +91,8 @@
     }).join("");
     table.querySelectorAll("tr").forEach((row,i)=>row.classList.toggle("current-row",i===index));
   };
-  const cols=[["Türk","turk"],["Melez Türk","mixedTurk"],["Aryan Alman","aryanGerman"],["Melez Alman","mixedGerman"],["Rum","rum"],["Rus","russian"],["Ermeni","armenian"],["Bulgar","bulgarian"],["İngiliz","english"]];
-  table.innerHTML=data.map(row=>'<tr><td>'+row.year+'</td><td>'+fmt(row.total,2)+' mlr</td>'+cols.map(([label,key])=>'<td>'+display(key,row[key])+'</td>').join("")+'</tr>').join("");
+  const cols=[["Türk","turk"],["Melez Türk","mixedTurk"],["Aryan Alman","aryanGerman"],["Melez Alman","mixedGerman"],["Rum","rum"],["Rus","russian"],["Ermeni","armenian"],["Bulgar","bulgarian"],["İngiliz","english"],["Yahudi","jewish"],["Amerikalı","american"]];
+  table.innerHTML=data.map(row=>'<tr><td>'+row.year+'</td><td>'+fmt(row.total,2)+' mlr</td>'+cols.map(([label,key])=>'<td>'+display(key,row[key],row.year)+'</td>').join("")+'</tr>').join("");
   range.addEventListener("input",()=>render(Number(range.value)));
   render(0);
 })();
