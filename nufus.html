@@ -87,7 +87,7 @@
     const item=data[index];yearOut.textContent=item.year;totalOut.innerHTML=fmt(item.total,2)+' <small>milyar kişi</small>';
     list.innerHTML=groups.filter(([,key])=>item[key]>0).map(([label,key,color])=>{
       const value=item[key];const max=Math.max(...data.map(row=>row[key]));
-      return '<div class="stat-row"><span class="stat-name">'+label+'</span><span class="track"><span class="fill" style="--bar:'+color+';width:'+(value/max*100)+'%"></span></span><span class="stat-number">'+display(key,value)+'</span></div>';
+      return '<div class="stat-row"><span class="stat-name">'+label+'</span><span class="track"><span class="fill" style="--bar:'+color+';width:'+(value/max*100)+'%"></span></span><span class="stat-number">'+display(key,value,item.year)+'</span></div>';
     }).join("");
     table.querySelectorAll("tr").forEach((row,i)=>row.classList.toggle("current-row",i===index));
   };
