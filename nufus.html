@@ -36,7 +36,7 @@
   <p class="eyebrow">DEMOGRAFİK KAYITLAR / 1938—1985</p>
   <h1>Dünya nüfusu ve<br><em>topluluklar.</em></h1>
   <p class="intro">Tarihsel sapmanın ardından dünyanın nüfus yapısı değişti. Bu kayıt, 1938'den 1985'e uzanan dönemde dünya nüfusunun ve belirli toplulukların tahmini seyrini gösterir.</p>
-  <div class="notice"><strong>Arşiv notu:</strong> Aşağıdaki rakamlar Aslı Olan Düzen evreni için hazırlanmış kurgu içi tahminlerdir; gerçek dünya istatistikleri değildir. Topluluk adları tarihsel ve kültürel sınıflandırmaları ifade eder, biyolojik ırk kategorileri değildir. Değerler dünya genelindeki toplam nüfus tahminleridir.</div>
+  <div class="notice"><strong>Arşiv notu:</strong> Aşağıdaki rakamlar Aslı Olan Düzen evreni için hazırlanmış kurgu içi tahminlerdir; gerçek dünya istatistikleri değildir. Topluluk adları bu evrendeki resmî nüfus sınıflandırmalarını ifade eder; biyolojik üstünlük veya değer sıralaması değildir. Türk ve Melez Türk ayrı kategorilerdir. Amerikan nüfusu, sayım yapılamadığı için resmî toplamların dışında yaklaşık aralıkla gösterilir.</div>
   <div class="dashboard">
     <section class="panel">
       <div class="panel-kicker">DÜNYA NÜFUSU / SEÇİLİ YIL</div>
@@ -54,35 +54,34 @@
   </div>
   <h2 class="section-title">Dönemsel <span>istatistik tablosu</span></h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>Yıl</th><th>Dünya nüfusu</th><th>Türk</th><th>Alman</th><th>Rus</th><th>Bulgar</th><th>Yahudi</th></tr></thead>
+    <thead><tr><th>Yıl</th><th>Dünya nüfusu</th><th>Türk</th><th>Melez Türk</th><th>Alman</th><th>Yahudi</th></tr></thead>
     <tbody id="population-table"></tbody>
   </table></div>
   <h2 class="section-title">Kullanılan <span>terimler</span></h2>
   <div class="terms">
-    <article class="term"><h3>Türk</h3><p>Türk kimliğine mensup olarak kaydedilen nüfus. Kayıt, imparatorluk sınırları dışındaki Türk topluluklarını da kapsar.</p></article>
+    <article class="term"><h3>Türk</h3><p>İki ebeveyni de Türk olarak kaydedilen kişiler. Bu arşiv sınıflandırmasında ayrı bir nüfus kategorisidir.</p></article>
+    <article class="term"><h3>Melez Türk</h3><p>Ebeveynlerinden biri Türk, diğeri farklı kökenden olan kişiler. Türk kategorisinden ayrı sayılır.</p></article>
     <article class="term"><h3>Alman</h3><p>Alman kimliğine mensup olarak kaydedilen nüfus. Almanya dışındaki diaspora toplulukları da toplam nüfusa dâhildir.</p></article>
-    <article class="term"><h3>Rus</h3><p>Rus kimliğiyle tanımlanan nüfus. Siyasi sınırlar değişse de sınıflandırma etnik-kültürel aidiyeti esas alır.</p></article>
-    <article class="term"><h3>Bulgar</h3><p>Bulgar kimliğine mensup nüfus; ülke sınırları dışında yaşayan topluluklar da hesaba katılır.</p></article>
-    <article class="term"><h3>Yahudi</h3><p>Yahudi etnokültürel topluluğuna mensup nüfus. Dinî aidiyet ve etnik kimlik her bireyde aynı biçimde örtüşmeyebilir.</p></article>
-    <article class="term"><h3>Melez Türk</h3><p>Türk kimliğiyle birlikte bir veya daha fazla farklı aile kökeni taşıyan; kendisini Türk olarak tanımlayan kişi için kullanılan arşiv terimi.</p></article>
+    <article class="term"><h3>Yahudi</h3><p>1985 imparatorluk arşivindeki kayıtlı nüfus: 2.300 kişi.</p></article>
+    <article class="term"><h3>Amerikalılar</h3><p>Ülkelerde yaşamaları yasaklanan ve düzenli nüfus sayımına alınamayan topluluk. 1985 için yalnızca 300–400 milyon aralığında tahmin verilir; resmî nüfus tablosuna eklenmez.</p></article>
     <article class="term"><h3>Türk gibi</h3><p>Türk kökeni şartı aranmaksızın Türkçe, kültür ve toplumsal yaşamla güçlü bağ kuran; kendisini Türk toplumunun parçası olarak gören kişiler için kullanılan kültürel tanım. Tek başına etnik nüfus sayımına eklenmez.</p></article>
   </div>
-  <p class="footnote">Not: “Melez Türk” ve “Türk gibi” ifadeleri nüfus tablosunda ayrı ve birbirini dışlayan gruplar değildir. Bu tanımlar, aynı kişinin başka bir topluluk kaydında da yer alabileceği kimlik/kültür açıklamalarıdır; toplam nüfusa ikinci kez eklenmezler. Rakamlar ilerleyen kanon kararlarıyla güncellenebilir.</p>
+  <p class="footnote">Not: Rus, Bulgar, Ermeni, Rum ve İngiliz toplulukları bu evrenin 1985 resmî tarih kayıtlarında silinmiş topluluklar olarak ele alınır; bu ifade tüm bireylerin akıbetine ilişkin kesin bir açıklama değildir. “Türk gibi” kültürel bir tanımdır ve nüfus tablosuna ayrıca eklenmez. Amerikan nüfusu sayım dışı tahmindir.</p>
 </main>
 <footer class="footer"><div class="shell">ASLI OLAN DÜZEN / DEMOGRAFİK ARŞİV / AOD—1985</div></footer>
 <script>
 (() => {
   const data = [
-    {year:1938,total:2.30,turk:65,german:80,russian:110,bulgarian:7.5,jewish:17},
-    {year:1945,total:2.48,turk:72,german:88,russian:108,bulgarian:7.0,jewish:16.5},
-    {year:1955,total:2.86,turk:94,german:105,russian:105,bulgarian:6.5,jewish:16.0},
-    {year:1965,total:3.34,turk:121,german:123,russian:102,bulgarian:6.0,jewish:15.8},
-    {year:1975,total:3.98,turk:153,german:145,russian:99,bulgarian:5.6,jewish:15.6},
-    {year:1985,total:4.65,turk:190,german:168,russian:96,bulgarian:5.2,jewish:15.4}
+    {year:1938,total:2.30,turk:65,mixed:8,german:80,jewish:18000},
+    {year:1945,total:2.48,turk:72,mixed:11,german:88,jewish:14000},
+    {year:1955,total:2.86,turk:94,mixed:16,german:105,jewish:10000},
+    {year:1965,total:3.34,turk:121,mixed:23,german:123,jewish:7000},
+    {year:1975,total:3.98,turk:153,mixed:33,german:145,jewish:4500},
+    {year:1985,total:4.65,turk:190,mixed:45,german:168,jewish:2300}
   ];
   const groups = [
-    ["Türk","turk","#c5a36f"],["Alman","german","#8fa9b8"],["Rus","russian","#9a9cba"],
-    ["Bulgar","bulgarian","#91a98d"],["Yahudi","jewish","#b58e9c"]
+    ["Türk","turk","#c5a36f"],["Melez Türk","mixed","#b58e9c"],
+    ["Alman","german","#8fa9b8"],["Yahudi","jewish","#b58e9c"]
   ];
   const range=document.getElementById("year-range"),yearOut=document.getElementById("year-output"),totalOut=document.getElementById("world-total"),list=document.getElementById("stat-list"),table=document.getElementById("population-table");
   const fmt=(n,d=1)=>n.toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -90,11 +89,11 @@
     const item=data[index];yearOut.textContent=item.year;totalOut.innerHTML=fmt(item.total,2)+' <small>milyar kişi</small>';
     list.innerHTML=groups.map(([label,key,color])=>{
       const value=item[key];const max=Math.max(...data.map(row=>row[key]));
-      return '<div class="stat-row"><span class="stat-name">'+label+'</span><span class="track"><span class="fill" style="--bar:'+color+';width:'+(value/max*100)+'%"></span></span><span class="stat-number">'+fmt(value,1)+' mn</span></div>';
+      return '<div class="stat-row"><span class="stat-name">'+label+'</span><span class="track"><span class="fill" style="--bar:'+color+';width:'+(value/max*100)+'%"></span></span><span class="stat-number">'+(key==='jewish'?Math.round(value).toLocaleString('tr-TR')+' kişi':fmt(value,1)+' mn')+'</span></div>';
     }).join("");
     table.querySelectorAll("tr").forEach((row,i)=>row.classList.toggle("current-row",i===index));
   };
-  table.innerHTML=data.map(row=>'<tr><td>'+row.year+'</td><td>'+fmt(row.total,2)+' mlr</td><td>'+fmt(row.turk)+'</td><td>'+fmt(row.german)+'</td><td>'+fmt(row.russian)+'</td><td>'+fmt(row.bulgarian)+'</td><td>'+fmt(row.jewish)+'</td></tr>').join("");
+  table.innerHTML=data.map(row=>'<tr><td>'+row.year+'</td><td>'+fmt(row.total,2)+' mlr</td><td>'+fmt(row.turk)+'</td><td>'+fmt(row.mixed)+'</td><td>'+fmt(row.german)+'</td><td>'+Math.round(row.jewish).toLocaleString('tr-TR')+'</td></tr>').join("");
   range.addEventListener("input",()=>render(Number(range.value)));
   render(0);
 })();
