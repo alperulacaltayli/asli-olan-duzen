@@ -23,7 +23,7 @@
     input[type=range]{width:100%;accent-color:var(--gold);margin:16px 0 5px}.range-labels{display:flex;justify-content:space-between;color:#89968e;font:9px var(--mono)}
     .stat-list{display:grid;gap:14px;margin-top:20px}.stat-row{display:grid;grid-template-columns:100px 1fr 84px;align-items:center;gap:12px}.stat-name{font:10px var(--mono);letter-spacing:.03em;color:#d9dfd8}.track{height:7px;background:rgba(255,255,255,.08);overflow:hidden}.fill{height:100%;width:0;background:var(--bar);transition:width .35s ease}.stat-number{text-align:right;font:11px var(--mono);color:#e6dfd1;font-variant-numeric:tabular-nums}
     .section-title{margin:58px 0 18px;font:500 24px var(--display);color:#e8e3d8}.section-title span{color:var(--gold)}
-    .table-wrap{overflow-x:auto;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:650px;background:rgba(22,28,25,.65)}th,td{padding:14px 16px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{font:9px var(--mono);letter-spacing:.1em;color:var(--gold);background:rgba(201,170,121,.06)}td{font-size:16px;color:#d8ded7}tr:last-child td{border-bottom:0}.current-row{background:rgba(201,170,121,.08)}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:1100px;background:rgba(22,28,25,.65)}th,td{padding:14px 16px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{font:9px var(--mono);letter-spacing:.1em;color:var(--gold);background:rgba(201,170,121,.06)}td{font-size:16px;color:#d8ded7}tr:last-child td{border-bottom:0}.current-row{background:rgba(201,170,121,.08)}
     .terms{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.term{padding:19px;border:1px solid var(--line);background:rgba(28,37,33,.72)}.term h3{font:500 16px var(--display);color:var(--gold);margin:0 0 7px}.term p{margin:0;color:#b9c4bc;font-size:16px}
     .footnote{margin-top:24px;color:#87948c;font-size:14px}.footer{border-top:1px solid var(--line);padding:22px 0;color:#87948c;font:9px var(--mono);letter-spacing:.1em}
     @media(max-width:760px){main{padding-top:52px}.dashboard{grid-template-columns:1fr}.panel{padding:20px}.terms{grid-template-columns:1fr}.stat-row{grid-template-columns:88px 1fr 75px}.head{min-height:68px}}
@@ -36,7 +36,6 @@
   <p class="eyebrow">DEMOGRAFİK KAYITLAR / 1938—1985</p>
   <h1>Dünya nüfusu ve<br><em>topluluklar.</em></h1>
   <p class="intro">Tarihsel sapmanın ardından dünyanın nüfus yapısı değişti. Bu kayıt, 1938'den 1985'e uzanan dönemde dünya nüfusunun ve belirli toplulukların tahmini seyrini gösterir.</p>
-  <div class="notice"><strong>Arşiv notu:</strong> Aşağıdaki rakamlar Aslı Olan Düzen evreni için hazırlanmış kurgu içi tahminlerdir; gerçek dünya istatistikleri değildir. Topluluk adları bu evrendeki resmî nüfus sınıflandırmalarını ifade eder; biyolojik üstünlük veya değer sıralaması değildir. Türk ve Melez Türk ayrı kategorilerdir. Amerikan nüfusu, sayım yapılamadığı için resmî toplamların dışında yaklaşık aralıkla gösterilir.</div>
   <div class="dashboard">
     <section class="panel">
       <div class="panel-kicker">DÜNYA NÜFUSU / SEÇİLİ YIL</div>
@@ -54,46 +53,48 @@
   </div>
   <h2 class="section-title">Dönemsel <span>istatistik tablosu</span></h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>Yıl</th><th>Dünya nüfusu</th><th>Türk</th><th>Melez Türk</th><th>Alman</th><th>Yahudi</th></tr></thead>
+    <thead><tr><th>Yıl</th><th>Dünya nüfusu</th><th>Türk</th><th>Melez Türk</th><th>Aryan Alman</th><th>Melez Alman</th><th>Rum</th><th>Rus</th><th>Ermeni</th><th>Bulgar</th><th>İngiliz</th><th>Yahudi</th></tr></thead>
     <tbody id="population-table"></tbody>
   </table></div>
-  <h2 class="section-title">Kullanılan <span>terimler</span></h2>
-  <div class="terms">
-    <article class="term"><h3>Türk</h3><p>İki ebeveyni de Türk olarak kaydedilen kişiler. Bu arşiv sınıflandırmasında ayrı bir nüfus kategorisidir.</p></article>
-    <article class="term"><h3>Melez Türk</h3><p>Ebeveynlerinden biri Türk, diğeri farklı kökenden olan kişiler. Türk kategorisinden ayrı sayılır.</p></article>
-    <article class="term"><h3>Alman</h3><p>Alman kimliğine mensup olarak kaydedilen nüfus. Almanya dışındaki diaspora toplulukları da toplam nüfusa dâhildir.</p></article>
-    <article class="term"><h3>Yahudi</h3><p>1985 imparatorluk arşivindeki kayıtlı nüfus: 2.300 kişi.</p></article>
-    <article class="term"><h3>Amerikalılar</h3><p>Ülkelerde yaşamaları yasaklanan ve düzenli nüfus sayımına alınamayan topluluk. 1985 için yalnızca 300–400 kişi aralığında tahmin verilir. Kesin sayım yapılamadığı için bu rakam resmî nüfus tablosuna eklenmez.</p></article>
-    <article class="term"><h3>Türk gibi</h3><p>Türk kökeni şartı aranmaksızın Türkçe, kültür ve toplumsal yaşamla güçlü bağ kuran; kendisini Türk toplumunun parçası olarak gören kişiler için kullanılan kültürel tanım. Tek başına etnik nüfus sayımına eklenmez.</p></article>
-  </div>
-  <p class="footnote">Not: Rus, Bulgar, Ermeni, Rum ve İngiliz toplulukları bu evrenin 1985 resmî tarih kayıtlarında silinmiş topluluklar olarak ele alınır; bu ifade tüm bireylerin akıbetine ilişkin kesin bir açıklama değildir. “Türk gibi” kültürel bir tanımdır ve nüfus tablosuna ayrıca eklenmez. Amerikan nüfusu sayım dışı tahmindir.</p>
+  <h2 class="section-title">Devlet <span>tahmini istatistikleri</span></h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Topluluk</th><th>1985 tahmini nüfus</th></tr></thead>
+    <tbody>
+      <tr><td>Amerikalılar</td><td>300–400 kişi</td></tr>
+    </tbody>
+  </table></div>
 </main>
 <footer class="footer"><div class="shell">ASLI OLAN DÜZEN / DEMOGRAFİK ARŞİV / AOD—1985</div></footer>
 <script>
 (() => {
   const data = [
-    {year:1938,total:2.30,turk:65,mixed:8,german:80,jewish:18000},
-    {year:1945,total:2.48,turk:72,mixed:11,german:88,jewish:14000},
-    {year:1955,total:2.86,turk:94,mixed:16,german:105,jewish:10000},
-    {year:1965,total:3.34,turk:121,mixed:23,german:123,jewish:7000},
-    {year:1975,total:3.98,turk:153,mixed:33,german:145,jewish:4500},
-    {year:1985,total:4.65,turk:190,mixed:45,german:168,jewish:2300}
+    {year:1938,total:2.30,turk:65,mixedTurk:8,aryanGerman:80,mixedGerman:5,rum:18,russian:170,armenian:4,bulgarian:6,english:35,jewish:18000},
+    {year:1945,total:2.48,turk:72,mixedTurk:11,aryanGerman:88,mixedGerman:7,rum:16,russian:150,armenian:3.5,bulgarian:5,english:30,jewish:14000},
+    {year:1955,total:2.86,turk:94,mixedTurk:16,aryanGerman:105,mixedGerman:10,rum:12,russian:110,armenian:2.8,bulgarian:3.5,english:22,jewish:10000},
+    {year:1965,total:3.34,turk:121,mixedTurk:23,aryanGerman:123,mixedGerman:14,rum:7,russian:65,armenian:1.5,bulgarian:1.8,english:12,jewish:7000},
+    {year:1975,total:3.98,turk:153,mixedTurk:33,aryanGerman:145,mixedGerman:19,rum:2.5,russian:20,armenian:0.5,bulgarian:0.4,english:3,jewish:4500},
+    {year:1985,total:4.65,turk:190,mixedTurk:45,aryanGerman:168,mixedGerman:24,rum:0,russian:0,armenian:0,bulgarian:0,english:0,jewish:2300}
   ];
   const groups = [
-    ["Türk","turk","#c5a36f"],["Melez Türk","mixed","#b58e9c"],
-    ["Alman","german","#8fa9b8"],["Yahudi","jewish","#b58e9c"]
+    ["Türk","turk","#c5a36f"],["Melez Türk","mixedTurk","#b58e9c"],
+    ["Aryan Alman","aryanGerman","#8fa9b8"],["Melez Alman","mixedGerman","#a6a18a"],
+    ["Rum","rum","#b58e9c"],["Rus","russian","#8eaaa0"],
+    ["Ermeni","armenian","#c08c72"],["Bulgar","bulgarian","#9b9ac0"],
+    ["İngiliz","english","#b6a06e"],["Yahudi","jewish","#a88eae"]
   ];
   const range=document.getElementById("year-range"),yearOut=document.getElementById("year-output"),totalOut=document.getElementById("world-total"),list=document.getElementById("stat-list"),table=document.getElementById("population-table");
   const fmt=(n,d=1)=>n.toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d});
+  const display=(key,value)=>key==="jewish"?Math.round(value).toLocaleString("tr-TR")+" kişi":fmt(value,1)+" mn";
   const render=(index)=>{
     const item=data[index];yearOut.textContent=item.year;totalOut.innerHTML=fmt(item.total,2)+' <small>milyar kişi</small>';
-    list.innerHTML=groups.map(([label,key,color])=>{
+    list.innerHTML=groups.filter(([,key])=>item[key]>0).map(([label,key,color])=>{
       const value=item[key];const max=Math.max(...data.map(row=>row[key]));
-      return '<div class="stat-row"><span class="stat-name">'+label+'</span><span class="track"><span class="fill" style="--bar:'+color+';width:'+(value/max*100)+'%"></span></span><span class="stat-number">'+(key==='jewish'?Math.round(value).toLocaleString('tr-TR')+' kişi':fmt(value,1)+' mn')+'</span></div>';
+      return '<div class="stat-row"><span class="stat-name">'+label+'</span><span class="track"><span class="fill" style="--bar:'+color+';width:'+(value/max*100)+'%"></span></span><span class="stat-number">'+display(key,value)+'</span></div>';
     }).join("");
     table.querySelectorAll("tr").forEach((row,i)=>row.classList.toggle("current-row",i===index));
   };
-  table.innerHTML=data.map(row=>'<tr><td>'+row.year+'</td><td>'+fmt(row.total,2)+' mlr</td><td>'+fmt(row.turk)+'</td><td>'+fmt(row.mixed)+'</td><td>'+fmt(row.german)+'</td><td>'+Math.round(row.jewish).toLocaleString('tr-TR')+'</td></tr>').join("");
+  const cols=[["Türk","turk"],["Melez Türk","mixedTurk"],["Aryan Alman","aryanGerman"],["Melez Alman","mixedGerman"],["Rum","rum"],["Rus","russian"],["Ermeni","armenian"],["Bulgar","bulgarian"],["İngiliz","english"],["Yahudi","jewish"]];
+  table.innerHTML=data.map(row=>'<tr><td>'+row.year+'</td><td>'+fmt(row.total,2)+' mlr</td>'+cols.map(([label,key])=>'<td>'+display(key,row[key])+'</td>').join("")+'</tr>').join("");
   range.addEventListener("input",()=>render(Number(range.value)));
   render(0);
 })();
