@@ -36,13 +36,14 @@
   <p class="eyebrow">DEMOGRAFİK KAYITLAR / 1938—1985</p>
   <h1>Dünya nüfusu ve<br><em>topluluklar.</em></h1>
   <p class="intro">Tarihsel sapmanın ardından dünyanın nüfus yapısı değişti. Bu kayıt, 1938'den 1985'e uzanan dönemde dünya nüfusunun ve belirli toplulukların tahmini seyrini gösterir.</p>
+  <div class="notice"><strong>1947 sonrası nüfus kırılması.</strong> 1947'den itibaren Türk ve Alman yönetimlerinin soykırım, baskı ve zorunlu asimilasyon politikaları bazı toplulukların nüfusunu ve resmî kimlik kayıtlarını azalttı. Bir bölümünün kayıt kimliği Melez Türk veya Melez Alman kategorilerine geçti. Bu modelde ölüm, doğum, göç, kimlik değişimi ve kayıt dışılık ayrı etkiler olarak düşünülür; kategori değişimi doğrudan ölüm anlamına gelmez.</div>
   <div class="dashboard">
     <section class="panel">
       <div class="panel-kicker">DÜNYA NÜFUSU / SEÇİLİ YIL</div>
       <div class="total-label">TAHMİNİ TOPLAM NÜFUS</div>
       <div class="total" id="world-total">2,30 <small>milyar kişi</small></div>
       <div class="year-line"><label for="year-range">ZAMAN ÇİZELGESİ</label><output class="year-value" id="year-output">1938</output></div>
-      <input id="year-range" type="range" min="0" max="5" step="1" value="0" aria-label="İstatistik yılı">
+      <input id="year-range" type="range" min="0" max="6" step="1" value="0" aria-label="İstatistik yılı">
       <div class="range-labels"><span>1938</span><span>1985</span></div>
       <p class="footnote">Kaydırıcıyı kullanarak seçili yılın nüfus dağılımını incele.</p>
     </section>
@@ -53,46 +54,89 @@
   </div>
   <h2 class="section-title">Dönemsel <span>istatistik tablosu</span></h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>Yıl</th><th>Dünya nüfusu</th><th>Türk</th><th>Melez Türk</th><th>Aryan Alman</th><th>Melez Alman</th><th>Rum</th><th>Rus</th><th>Ermeni</th><th>Bulgar</th><th>İngiliz</th><th>Yahudi</th><th>Amerikalı</th></tr></thead>
+    <thead><tr><th>Yıl</th><th>Dünya nüfusu</th><th>Türk</th><th>Melez Türk</th><th>Aryan Alman*</th><th>Melez Alman</th><th>Rum</th><th>Rus</th><th>Ermeni</th><th>Bulgar</th><th>İngiliz</th><th>Yahudi</th><th>Amerikalı</th><th>Diğer kayıtlı</th><th>Sayımı yapılamayan**</th></tr></thead>
     <tbody id="population-table"></tbody>
   </table></div>
+  <h2 class="section-title">Sayımın <span>okunması</span></h2>
+  <div class="terms">
+    <article class="term"><h3>Hesap birimi</h3><p>Topluluk değerleri milyon kişi cinsindendir. Aritmetik toplamın dünya nüfusuna eşit olması için her kişi tabloda yalnızca bir ana kayıt kategorisinde gösterilir. “Diğer kayıtlı topluluklar”, tek tek listelenmeyen bütün kayıtlı nüfusların toplamıdır.</p></article>
+    <article class="term"><h3>Asimilasyon ve melez kayıtlar</h3><p>Melez Türk ve Melez Alman kategorilerindeki artış, kimlik aktarımını ve sonraki kuşakların bu kayıtlara yazılmasını temsil eder. Bu artış yalnızca doğumlarla açıklanmaz; diğer topluluklardan kategori değişimleri de modele dahildir.</p></article>
+    <article class="term"><h3>Sayımı yapılamayanlar</h3><p>Bu grup, resmî nüfus sayımına ulaşmayan veya kayıtlardan dışlanan kişilerin tahminidir. Devlet belgelerindeki “anarşist” tanımı siyasî bir etikettir; etnik ya da biyolojik bir topluluk adı değildir. Bu tahmin, dünya toplamına ayrıca eklenmiştir.</p></article>
+    <article class="term"><h3>1985 tahminleri</h3><p>1985'te Yahudi ve Amerikalı nüfusları kesin sayım değil, yaklaşık tahmin olarak gösterilir. Çok küçük topluluk değerleri de aynı nedenle yaklaşık kişi sayısına çevrilmiştir. “Aryan” ifadesi ise evrendeki rejimin ideolojik kayıt terimidir; bilimsel bir ırk sınıflandırması değildir.</p></article>
+  </div>
+  <p class="footnote">Dünya toplamı, 1947 sonrasında doğal nüfus artışının sürmesine rağmen tarihsel gerçek dünya çizgisinin altında kalacak biçimde modellenmiştir. Gerçek dünyada 1985 nüfusu yaklaşık 4,85 milyardı; bu kurgu için 4,30 milyar kabul edilmiştir (yaklaşık %11,4 daha düşük). Karşılaştırma kaynağı: <a href="https://population.un.org/wpp/" target="_blank" rel="noopener noreferrer">Birleşmiş Milletler — World Population Prospects</a>. Bu fark, kurgusal evrendeki toplam demografik sapmadır; doğrudan ölüm sayısı olarak okunmamalıdır. <br><br>* “Aryan” rejimin resmî ideolojik sınıflandırmasıdır. ** “Anarşist” resmî kayıtlarda kullanılan siyasî etikettir.</p>
   
 </main>
 <footer class="footer"><div class="shell">ASLI OLAN DÜZEN / DEMOGRAFİK ARŞİV / AOD—1985</div></footer>
 <script>
 (() => {
+  // All group values are millions of people; total is billions.
   const data = [
-    {year:1938,total:2.30,turk:65,mixedTurk:8,aryanGerman:80,mixedGerman:5,rum:18,russian:170,armenian:4,bulgarian:6,english:35,jewish:17.2,american:129.825},
-    {year:1945,total:2.48,turk:72,mixedTurk:11,aryanGerman:88,mixedGerman:7,rum:16,russian:150,armenian:3.5,bulgarian:5,english:30,jewish:14.635,american:110.502},
-    {year:1955,total:2.86,turk:94,mixedTurk:16,aryanGerman:105,mixedGerman:10,rum:12,russian:110,armenian:2.8,bulgarian:3.5,english:22,jewish:10.962,american:82.882},
-    {year:1965,total:3.34,turk:121,mixedTurk:23,aryanGerman:123,mixedGerman:14,rum:7,russian:65,armenian:1.5,bulgarian:1.8,english:12,jewish:7.289,american:55.261},
-    {year:1975,total:3.98,turk:153,mixedTurk:33,aryanGerman:145,mixedGerman:19,rum:2.5,russian:20,armenian:0.5,bulgarian:0.4,english:3,jewish:3.616,american:27.641},
-    {year:1985,total:4.65,turk:190,mixedTurk:45,aryanGerman:168,mixedGerman:24,rum:0,russian:0,armenian:0,bulgarian:0,english:0,jewish:0.0023,american:0.00035}
+    {year:1938,total:2.30,turk:65,mixedTurk:8,aryanGerman:80,mixedGerman:5,rum:18,russian:170,armenian:4,bulgarian:6,english:35,jewish:17.2,american:129.825,other:1754.975,uncounted:7},
+    {year:1945,total:2.48,turk:72,mixedTurk:11,aryanGerman:88,mixedGerman:7,rum:16,russian:150,armenian:3.5,bulgarian:5,english:30,jewish:14.635,american:110.502,other:1960.363,uncounted:12},
+    {year:1947,total:2.50,turk:76.4,mixedTurk:12,aryanGerman:91.4,mixedGerman:7.6,rum:15.2,russian:142,armenian:3.36,bulgarian:4.7,english:28.4,jewish:13.9004,american:104.978,other:1982.0616,uncounted:18},
+    {year:1955,total:2.70,turk:94,mixedTurk:16,aryanGerman:105,mixedGerman:10,rum:12,russian:110,armenian:2.8,bulgarian:3.5,english:22,jewish:10.962,american:82.882,other:2195.856,uncounted:35},
+    {year:1965,total:3.19,turk:121,mixedTurk:23,aryanGerman:123,mixedGerman:14,rum:7,russian:65,armenian:1.5,bulgarian:1.8,english:12,jewish:7.289,american:55.261,other:2684.15,uncounted:75},
+    {year:1975,total:3.79,turk:153,mixedTurk:33,aryanGerman:145,mixedGerman:19,rum:2.5,russian:20,armenian:0.5,bulgarian:0.4,english:3,jewish:3.616,american:27.641,other:3237.343,uncounted:145},
+    {year:1985,total:4.30,turk:190,mixedTurk:45,aryanGerman:168,mixedGerman:24,rum:0.4,russian:4,armenian:0.015,bulgarian:0.020,english:0.030,jewish:0.0023,american:0.00035,other:3628.53235,uncounted:240}
   ];
+
   const groups = [
     ["Türk","turk","#c5a36f"],["Melez Türk","mixedTurk","#b58e9c"],
-    ["Aryan Alman","aryanGerman","#8fa9b8"],["Melez Alman","mixedGerman","#a6a18a"],
+    ["Aryan Alman*","aryanGerman","#8fa9b8"],["Melez Alman","mixedGerman","#a6a18a"],
     ["Rum","rum","#b58e9c"],["Rus","russian","#8eaaa0"],
     ["Ermeni","armenian","#c08c72"],["Bulgar","bulgarian","#9b9ac0"],
-    ["İngiliz","english","#b6a06e"],["Yahudi","jewish","#a88eae"],["Amerikalı","american","#9ba8b8"]
+    ["İngiliz","english","#b6a06e"],["Yahudi","jewish","#a88eae"],
+    ["Amerikalı","american","#9ba8b8"],["Diğer kayıtlı","other","#879c8b"],
+    ["Sayımı yapılamayan**","uncounted","#a58b76"]
   ];
-  const range=document.getElementById("year-range"),yearOut=document.getElementById("year-output"),totalOut=document.getElementById("world-total"),list=document.getElementById("stat-list"),table=document.getElementById("population-table");
+
+  const range=document.getElementById("year-range");
+  const yearOut=document.getElementById("year-output");
+  const totalOut=document.getElementById("world-total");
+  const list=document.getElementById("stat-list");
+  const table=document.getElementById("population-table");
   const fmt=(n,d=1)=>n.toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d});
+
   const display=(key,value,year)=>{
-    if(year===1985 && key==="jewish") return "2.300 kişi (tahmini)";
-    if(year===1985 && key==="american") return "300–400 kişi (tahmini)";
+    if(value===0) return "0";
+    if(year===1985 && key==="jewish") return "≈2.300 kişi (tahmini)";
+    if(year===1985 && key==="american") return "≈350 kişi (tahmini)";
+    if(key==="uncounted") return fmt(value,1)+" mn (tahmini)";
+    if(value<1){
+      const people=Math.round(value*1000000).toLocaleString("tr-TR");
+      return "≈"+people+" kişi"+(year===1985?" (tahmini)":"");
+    }
     return fmt(value,3)+" mn";
   };
+
   const render=(index)=>{
-    const item=data[index];yearOut.textContent=item.year;totalOut.innerHTML=fmt(item.total,2)+' <small>milyar kişi</small>';
+    const item=data[index];
+    yearOut.textContent=item.year;
+    totalOut.innerHTML=fmt(item.total,2)+' <small>milyar kişi'+(item.year===1985?' · tahmini':'')+'</small>';
     list.innerHTML=groups.filter(([,key])=>item[key]>0).map(([label,key,color])=>{
-      const value=item[key];const max=Math.max(...data.map(row=>row[key]));
+      const value=item[key];
+      const max=Math.max(...data.map(row=>row[key]));
       return '<div class="stat-row"><span class="stat-name">'+label+'</span><span class="track"><span class="fill" style="--bar:'+color+';width:'+(value/max*100)+'%"></span></span><span class="stat-number">'+display(key,value,item.year)+'</span></div>';
     }).join("");
     table.querySelectorAll("tr").forEach((row,i)=>row.classList.toggle("current-row",i===index));
   };
-  const cols=[["Türk","turk"],["Melez Türk","mixedTurk"],["Aryan Alman","aryanGerman"],["Melez Alman","mixedGerman"],["Rum","rum"],["Rus","russian"],["Ermeni","armenian"],["Bulgar","bulgarian"],["İngiliz","english"],["Yahudi","jewish"],["Amerikalı","american"]];
-  table.innerHTML=data.map(row=>'<tr><td>'+row.year+'</td><td>'+fmt(row.total,2)+' mlr</td>'+cols.map(([label,key])=>'<td>'+display(key,row[key],row.year)+'</td>').join("")+'</tr>').join("");
+
+  const cols=[
+    ["Türk","turk"],["Melez Türk","mixedTurk"],["Aryan Alman*","aryanGerman"],
+    ["Melez Alman","mixedGerman"],["Rum","rum"],["Rus","russian"],
+    ["Ermeni","armenian"],["Bulgar","bulgarian"],["İngiliz","english"],
+    ["Yahudi","jewish"],["Amerikalı","american"],
+    ["Diğer kayıtlı","other"],["Sayımı yapılamayan**","uncounted"]
+  ];
+
+  table.innerHTML=data.map(row=>
+    '<tr><td>'+row.year+'</td><td>'+fmt(row.total,2)+' mlr</td>'+
+    cols.map(([label,key])=>'<td>'+display(key,row[key],row.year)+'</td>').join("")+
+    '</tr>'
+  ).join("");
+
+  range.max=String(data.length-1);
   range.addEventListener("input",()=>render(Number(range.value)));
   render(0);
 })();
