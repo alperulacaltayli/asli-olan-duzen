@@ -121,7 +121,7 @@
       if (category && (item.subcategory || item.category) !== category) return false;
       if (query) {
         const haystack = normalize([
-          item.title, item.category, item.subcategory, item.date, item.description, item.file
+          item.title, item.category, item.subcategory, item.date, item.recording_date, item.description, item.file, item.speaker, item.performer, item.office, item.location, item.archive_id, item.production_label
         ].join(" "));
         if (!query.split(/\s+/).every(token => haystack.includes(token))) return false;
       }
@@ -141,7 +141,7 @@
       const item = entry.item;
       const isActive = entry.index === activeIndex;
       const isPlaying = isActive && player && !player.paused;
-      const meta = [item.subcategory, item.date, item.performer].filter(Boolean).join(" · ");
+      const meta = [item.subcategory, item.recording_date || item.date, item.speaker || item.performer, item.office, item.location, item.archive_id].filter(Boolean).join(" · ");
       const textValue = item.lyrics || item.transcript || "";
       const textContent = Array.isArray(textValue) ? textValue.join("\n") : String(textValue);
       const textParagraphs = textContent.trim()
@@ -168,6 +168,7 @@
         '<div class="audio-track-main"><span class="audio-track-index">KAYIT / ' + String(rowIndex + 1).padStart(2, "0") + '</span>' +
           '<strong>' + escapeHtml(item.title) + '</strong>' +
           (item.description ? '<p>' + escapeHtml(item.description) + '</p>' : '') +
+          (item.production_label ? '<span class="audio-track-origin">' + escapeHtml(item.production_label) + '</span>' : '') +
           textToggle +
         '</div>' +
         '<div class="audio-track-meta"><span>' + escapeHtml(item.category || "SES KAYDI") + '</span>' +
