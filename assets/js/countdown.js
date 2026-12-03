@@ -106,6 +106,9 @@
         alpha: randomBetween(0.48, 0.98),
         bendA: randomBetween(-3, 3),
         bendB: randomBetween(-2, 2),
+        driftX: randomBetween(-0.075, 0.075),
+        driftY: randomBetween(-0.055, 0.055),
+        spin: randomBetween(-0.0011, 0.0011),
         hue: Math.random() > 0.55 ? 275 : 345
       };
     });
@@ -245,6 +248,15 @@
   function drawBrokenRift() {
     context.save();
     for (const piece of fracturePieces) {
+      if (!reducedMotion) {
+        piece.x += piece.driftX;
+        piece.y += piece.driftY;
+        piece.angle += piece.spin;
+        if (piece.x < -60) piece.x = width + 60;
+        if (piece.x > width + 60) piece.x = -60;
+        if (piece.y < -60) piece.y = height + 60;
+        if (piece.y > height + 60) piece.y = -60;
+      }
       context.save();
       context.translate(piece.x, piece.y);
       context.rotate(piece.angle);
