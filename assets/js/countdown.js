@@ -104,6 +104,8 @@
         width: randomBetween(0.8, 2.7),
         angle: randomBetween(-1.15, 1.15),
         alpha: randomBetween(0.48, 0.98),
+        bendA: randomBetween(-3, 3),
+        bendB: randomBetween(-2, 2),
         hue: Math.random() > 0.55 ? 275 : 345
       };
     });
@@ -151,24 +153,28 @@
   }
 
   function drawTethers() {
-    const limit = Math.min(285, Math.max(155, width * 0.2));
+    const limit = Math.min(340, Math.max(190, width * 0.24));
+    const connected = new Set();
     context.save();
-    context.lineWidth = stage === "five" ? 1 : 1.15;
+    context.lineWidth = stage === "five" ? 0.9 : 1.1;
     context.shadowColor = "rgba(255, 95, 170, 0.8)";
     context.shadowBlur = 10;
 
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const a = particles[i];
-        const b = particles[j];
-        const dx = b.x - a.x;
-        const dy = b.y - a.y;
-        const distance = Math.hypot(dx, dy);
-        if (distance > limit) continue;
+    particles.forEach((a, i) => {
+      const nearest = particles
+        .map((b, j) => ({ b, j, distance: Math.hypot(b.x - a.x, b.y - a.y) }))
+        .filter((entry) => entry.j !== i && entry.distance < limit)
+        .sort((first, second) => first.distance - second.distance)
+        .slice(0, 2);
 
-        const alpha = (1 - distance / limit) * (stage === "five" ? 0.34 : 0.5);
+      nearest.forEach(({ b, j, distance }) => {
+        const key = [Math.min(i, j), Math.max(i, j)].join(":");
+        if (connected.has(key)) return;
+        connected.add(key);
+
+        const alpha = (1 - distance / limit) * (stage === "five" ? 0.27 : 0.43);
         const tether = context.createLinearGradient(a.x, a.y, b.x, b.y);
-        tether.addColorStop(0, "rgba(255, 180, 224, " + alpha + ")");
+        tether.addColorStop(0, "rgba(255, 190, 230, " + alpha + ")");
         tether.addColorStop(0.5, "rgba(195, 143, 255, " + (alpha * 0.95) + ")");
         tether.addColorStop(1, "rgba(255, 100, 130, " + alpha + ")");
         context.strokeStyle = tether;
@@ -176,8 +182,8 @@
         context.moveTo(a.x, a.y);
         context.lineTo(b.x, b.y);
         context.stroke();
-      }
-    }
+      });
+    });
     context.restore();
   }
 
@@ -250,8 +256,8 @@
       context.lineWidth = piece.width;
       context.beginPath();
       context.moveTo(-piece.length * 0.5, 0);
-      context.lineTo(-piece.length * 0.12, randomBetween(-3, 3));
-      context.lineTo(piece.length * 0.22, randomBetween(-2, 2));
+      context.lineTo(-piece.length * 0.12, piece.bendA);
+      context.lineTo(piece.length * 0.22, piece.bendB);
       context.lineTo(piece.length * 0.5, 0);
       context.stroke();
 
