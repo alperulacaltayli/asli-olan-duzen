@@ -1,28 +1,87 @@
-/* Standalone cosmic anomaly countdown. Deliberately separate from the archive's visual language. */
-.cosmic-countdown{position:relative;isolation:isolate;min-height:clamp(520px,74vw,760px);display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(72,34,119,.38),transparent 35%),radial-gradient(ellipse at 18% 22%,rgba(23,72,137,.25),transparent 34%),radial-gradient(ellipse at 82% 76%,rgba(132,22,53,.2),transparent 32%),#05040d;color:#f5f0ff}
+/* Cosmic anomaly countdown: glass fragments and escalating fracture states. */
+.cosmic-countdown{position:relative;isolation:isolate;min-height:clamp(520px,74vw,760px);display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(72,34,119,.38),transparent 35%),radial-gradient(ellipse at 18% 22%,rgba(23,72,137,.25),transparent 34%),radial-gradient(ellipse at 82% 76%,rgba(132,22,53,.2),transparent 32%),#05040d;color:#f5f0ff;transition:background 2.2s ease}
 .cosmic-countdown::before,.cosmic-countdown::after{content:"";position:absolute;inset:0;pointer-events:none}
 .cosmic-countdown::before{z-index:-1;background:linear-gradient(115deg,transparent 15%,rgba(67,92,184,.08) 48%,transparent 72%),radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.72) 100%)}
 .cosmic-countdown::after{z-index:3;opacity:.17;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:screen}
 .cosmic-countdown-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.cosmic-countdown-nebula{position:absolute;z-index:0;width:65vw;height:48vw;max-height:620px;filter:blur(70px);opacity:.2;border-radius:50%;pointer-events:none}
+.cosmic-countdown-nebula{position:absolute;z-index:0;width:65vw;height:48vw;max-height:620px;filter:blur(70px);opacity:.2;border-radius:50%;pointer-events:none;transition:opacity 2.4s ease,filter 2.4s ease}
 .cosmic-countdown-nebula-a{left:-24%;top:-20%;background:radial-gradient(ellipse,#244bba 0%,#492477 38%,transparent 72%);transform:rotate(-24deg)}
 .cosmic-countdown-nebula-b{right:-25%;bottom:-30%;background:radial-gradient(ellipse,#a31e4c 0%,#3c1d83 42%,transparent 72%);transform:rotate(28deg)}
-.cosmic-countdown-rift{position:absolute;z-index:2;left:50%;top:50%;width:min(48vw,520px);height:120%;transform:translate(-50%,-50%);pointer-events:none;opacity:.9;filter:drop-shadow(0 0 18px rgba(118,117,255,.38))}
-.cosmic-countdown-rift::before{content:"";position:absolute;left:50%;top:-8%;width:2px;height:116%;transform:translateX(-50%);background:linear-gradient(transparent,rgba(110,153,255,.1) 14%,#9bbcff 43%,#f1b8ff 50%,#9b4bff 58%,rgba(105,80,230,.1) 88%,transparent);box-shadow:0 0 12px 3px rgba(120,135,255,.7),0 0 45px 12px rgba(95,55,200,.28)}
-.cosmic-countdown-rift::after{content:"";position:absolute;left:50%;top:50%;width:70%;height:75%;transform:translate(-50%,-50%) rotate(-4deg);background:linear-gradient(90deg,transparent,rgba(76,100,231,.07),rgba(211,139,255,.16),rgba(72,37,143,.06),transparent);clip-path:polygon(48% 0,55% 9%,49% 17%,58% 25%,47% 36%,55% 45%,46% 55%,54% 67%,44% 77%,53% 89%,48% 100%,52% 100%,57% 89%,49% 77%,59% 67%,51% 55%,61% 45%,53% 36%,64% 25%,55% 17%,62% 9%,53% 0)}
-.rift-core{position:absolute;left:50%;top:50%;width:36%;height:42%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(5,4,16,.12),rgba(3,3,12,.82) 68%,transparent 74%);filter:blur(10px)}
-.rift-edge{position:absolute;top:7%;height:86%;width:24%;opacity:.6;background:linear-gradient(180deg,transparent,rgba(132,160,255,.55),rgba(231,172,255,.88),rgba(93,90,255,.45),transparent);clip-path:polygon(68% 0,91% 8%,58% 17%,100% 26%,49% 37%,83% 48%,35% 59%,76% 70%,26% 83%,54% 92%,38% 100%,32% 90%,11% 82%,54% 70%,9% 59%,58% 48%,19% 37%,65% 26%,28% 17%,57% 8%)}
-.rift-edge-left{left:27%;transform:rotate(2deg)}
-.rift-edge-right{right:27%;transform:scaleX(-1) rotate(-3deg);opacity:.4}
+.cosmic-countdown-rift{position:absolute;z-index:2;left:50%;top:50%;width:min(58vw,680px);height:126%;transform:translate(-50%,-50%);pointer-events:none;opacity:1;filter:drop-shadow(0 0 21px rgba(151,143,255,.55));transition:width 2s ease,height 2s ease,opacity 2s ease,filter 2s ease}
+.cosmic-countdown-rift::before{content:"";position:absolute;left:50%;top:-8%;width:4px;height:116%;transform:translateX(-50%);background:linear-gradient(transparent,rgba(150,177,255,.18) 10%,#b9d5ff 38%,#fff 49%,#e0b7ff 55%,#a65bff 67%,rgba(105,80,230,.1) 92%,transparent);box-shadow:0 0 15px 5px rgba(149,159,255,.78),0 0 56px 20px rgba(121,71,255,.3)}
+.cosmic-countdown-rift::after{content:"";position:absolute;left:50%;top:50%;width:92%;height:92%;transform:translate(-50%,-50%) rotate(-4deg);background:linear-gradient(90deg,transparent,rgba(76,100,231,.08),rgba(211,139,255,.2),rgba(72,37,143,.08),transparent);clip-path:polygon(48% 0,55% 9%,49% 17%,58% 25%,47% 36%,55% 45%,46% 55%,54% 67%,44% 77%,53% 89%,48% 100%,52% 100%,57% 89%,49% 77%,59% 67%,51% 55%,61% 45%,53% 36%,64% 25%,55% 17%,62% 9%,53% 0);filter:drop-shadow(0 0 15px rgba(170,127,255,.48))}
+.rift-core{position:absolute;left:50%;top:50%;width:38%;height:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(5,4,16,.12),rgba(3,3,12,.86) 68%,transparent 76%);filter:blur(11px)}
+.rift-edge{position:absolute;top:4%;height:92%;width:27%;opacity:.78;background:linear-gradient(180deg,transparent,rgba(160,183,255,.62),rgba(255,220,255,.96),rgba(129,104,255,.62),transparent);clip-path:polygon(68% 0,91% 8%,58% 17%,100% 26%,49% 37%,83% 48%,35% 59%,76% 70%,26% 83%,54% 92%,38% 100%,32% 90%,11% 82%,54% 70%,9% 59%,58% 48%,19% 37%,65% 26%,28% 17%,57% 8%);filter:drop-shadow(0 0 15px rgba(196,151,255,.7))}
+.rift-edge-left{left:23%;transform:rotate(2deg)}
+.rift-edge-right{right:23%;transform:scaleX(-1) rotate(-3deg);opacity:.56}
 .cosmic-countdown-content{position:relative;z-index:4;width:min(920px,calc(100% - 36px));padding:40px 20px;text-align:center}
 .cosmic-countdown-values{display:flex;align-items:center;justify-content:center;gap:clamp(7px,2.5vw,28px);font-family:"Roboto Mono",monospace;font-variant-numeric:tabular-nums}
 .cosmic-time-unit{display:flex;min-width:0;flex-direction:column;align-items:center;gap:12px}
 .cosmic-time-value{font-size:clamp(2.3rem,8.4vw,6.6rem);font-weight:400;line-height:1;letter-spacing:-.09em;color:#f7f3ff;text-shadow:0 0 14px rgba(158,161,255,.8),0 0 42px rgba(111,82,255,.55),0 0 90px rgba(194,73,255,.22)}
 .cosmic-time-label{font-size:clamp(8px,1.1vw,11px);letter-spacing:.22em;color:rgba(221,220,255,.72)}
 .cosmic-time-separator{align-self:flex-start;margin-top:clamp(5px,1.2vw,15px);font-size:clamp(1.4rem,4vw,3.4rem);font-weight:300;color:rgba(193,179,255,.62);text-shadow:0 0 18px rgba(131,112,255,.8);animation:cosmic-pulse 2.8s ease-in-out infinite}
-.cosmic-countdown-coordinate{position:absolute;z-index:4;bottom:24px;color:rgba(180,184,225,.42);font:9px/1.4 "Roboto Mono",monospace;letter-spacing:.16em}
+.cosmic-countdown-coordinate{position:absolute;z-index:4;bottom:24px;color:rgba(196,191,235,.56);font:9px/1.4 "Roboto Mono",monospace;letter-spacing:.16em}
 .cosmic-coordinate-left{left:clamp(18px,4vw,54px)}
 .cosmic-coordinate-right{right:clamp(18px,4vw,54px);text-align:right}
 @keyframes cosmic-pulse{0%,100%{opacity:.45}50%{opacity:1}}
-@media(max-width:560px){.cosmic-countdown{min-height:540px}.cosmic-countdown-values{gap:7px}.cosmic-time-unit{gap:10px}.cosmic-time-value{font-size:clamp(2rem,10vw,3.6rem);letter-spacing:-.1em}.cosmic-time-label{font-size:7px;letter-spacing:.12em}.cosmic-countdown-rift{width:85vw}.cosmic-countdown-coordinate{bottom:17px;font-size:7px;letter-spacing:.08em}}
-@media(prefers-reduced-motion:reduce){.cosmic-time-separator{animation:none}}
+
+/* More substantial, slower glass shards are visible from the opening phase. */
+.cosmic-countdown[data-stage="distant"] .cosmic-countdown-rift::before{box-shadow:0 0 18px 6px rgba(149,159,255,.82),0 0 66px 25px rgba(121,71,255,.34)}
+.cosmic-countdown[data-stage="distant"] .cosmic-countdown-nebula-a{opacity:.25}
+.cosmic-countdown[data-stage="distant"] .cosmic-countdown-nebula-b{opacity:.24}
+
+/* T-10 days: red pressure, a wider fracture and visible shard connections. */
+.cosmic-countdown[data-stage="ten"]{background:radial-gradient(ellipse at 50% 48%,rgba(112,19,65,.48),transparent 42%),radial-gradient(ellipse at 12% 20%,rgba(104,28,81,.34),transparent 38%),radial-gradient(ellipse at 85% 78%,rgba(176,27,45,.34),transparent 38%),#08030c}
+.cosmic-countdown[data-stage="ten"]::before{background:linear-gradient(115deg,rgba(110,10,45,.13),transparent 42%,rgba(156,14,56,.2)),radial-gradient(ellipse at center,transparent 28%,rgba(0,0,0,.62) 100%)}
+.cosmic-countdown[data-stage="ten"] .cosmic-countdown-nebula-a{background:radial-gradient(ellipse,#8c1d69 0%,#54216e 42%,transparent 74%);opacity:.48;filter:blur(58px)}
+.cosmic-countdown[data-stage="ten"] .cosmic-countdown-nebula-b{background:radial-gradient(ellipse,#d52348 0%,#6c174f 44%,transparent 76%);opacity:.5;filter:blur(54px)}
+.cosmic-countdown[data-stage="ten"] .cosmic-countdown-rift{width:min(70vw,820px);opacity:1;filter:drop-shadow(0 0 28px rgba(255,82,130,.75))}
+.cosmic-countdown[data-stage="ten"] .cosmic-countdown-rift::before{width:6px;background:linear-gradient(transparent,rgba(255,179,197,.38) 9%,#fff 37%,#fff5f7 50%,#ff8eaf 59%,#e72d75 76%,rgba(180,30,76,.12) 94%,transparent);box-shadow:0 0 18px 7px rgba(255,150,191,.9),0 0 78px 28px rgba(255,37,93,.5)}
+.cosmic-countdown[data-stage="ten"] .cosmic-countdown-rift::after{width:100%;height:104%;background:linear-gradient(90deg,transparent,rgba(255,50,111,.12),rgba(255,190,221,.32),rgba(180,37,117,.15),transparent);filter:drop-shadow(0 0 20px rgba(255,92,145,.75))}
+.cosmic-countdown[data-stage="ten"] .rift-edge{opacity:.96;background:linear-gradient(180deg,transparent,rgba(255,102,158,.7),rgba(255,235,245,1),rgba(255,64,123,.72),transparent);filter:drop-shadow(0 0 20px rgba(255,75,134,.9))}
+.cosmic-countdown[data-stage="ten"] .rift-core{background:radial-gradient(ellipse,rgba(16,2,13,.2),rgba(10,2,13,.9) 66%,transparent 77%)}
+
+/* T-5 days: the vertical rupture bends into a lensing orbit around a dark centre. */
+.cosmic-countdown[data-stage="five"]{background:radial-gradient(ellipse at 50% 50%,rgba(30,9,54,.86),transparent 35%),radial-gradient(ellipse at 16% 18%,rgba(91,24,133,.42),transparent 43%),radial-gradient(ellipse at 84% 78%,rgba(179,28,73,.36),transparent 40%),#03020a}
+.cosmic-countdown[data-stage="five"]::before{background:radial-gradient(ellipse at center,rgba(1,1,7,.16) 0%,rgba(1,1,7,.05) 30%,rgba(0,0,0,.78) 100%),linear-gradient(125deg,rgba(87,37,149,.13),transparent 45%,rgba(187,35,99,.15))}
+.cosmic-countdown[data-stage="five"] .cosmic-countdown-nebula-a{background:radial-gradient(ellipse,#6720a6 0%,#351b87 48%,transparent 74%);opacity:.52;filter:blur(52px)}
+.cosmic-countdown[data-stage="five"] .cosmic-countdown-nebula-b{background:radial-gradient(ellipse,#bc245f 0%,#5b1b83 45%,transparent 74%);opacity:.5;filter:blur(52px)}
+.cosmic-countdown[data-stage="five"] .cosmic-countdown-rift{width:min(88vw,1040px);height:min(70vw,660px);opacity:.94;filter:drop-shadow(0 0 36px rgba(182,102,255,.78))}
+.cosmic-countdown[data-stage="five"] .cosmic-countdown-rift::before{left:50%;top:50%;width:100%;height:58%;transform:translate(-50%,-50%) rotate(-12deg);border:1px solid rgba(223,183,255,.84);border-radius:50%;background:linear-gradient(90deg,transparent,rgba(190,124,255,.18),rgba(255,224,255,.42),rgba(250,93,162,.2),transparent);box-shadow:0 0 16px 3px rgba(197,126,255,.82),0 0 48px 13px rgba(139,61,255,.52),inset 0 0 24px rgba(240,171,255,.26)}
+.cosmic-countdown[data-stage="five"] .cosmic-countdown-rift::after{left:50%;top:50%;width:82%;height:40%;transform:translate(-50%,-50%) rotate(14deg);clip-path:none;border:1px solid rgba(255,157,206,.48);border-radius:50%;background:linear-gradient(90deg,transparent,rgba(255,90,166,.2),rgba(225,195,255,.14),rgba(106,75,255,.2),transparent);filter:drop-shadow(0 0 18px rgba(255,94,183,.64))}
+.cosmic-countdown[data-stage="five"] .rift-core{width:43%;height:46%;background:radial-gradient(ellipse,rgba(0,0,0,.98) 0%,rgba(3,1,12,.96) 42%,rgba(7,2,20,.75) 67%,transparent 82%);filter:blur(15px)}
+.cosmic-countdown[data-stage="five"] .rift-edge{top:22%;height:56%;width:36%;opacity:.34;background:linear-gradient(90deg,transparent,rgba(226,184,255,.5),rgba(255,120,184,.85),transparent);filter:drop-shadow(0 0 24px rgba(190,91,255,.9))}
+.cosmic-countdown[data-stage="five"] .rift-edge-left{left:13%;transform:rotate(-8deg)}
+.cosmic-countdown[data-stage="five"] .rift-edge-right{right:13%;transform:scaleX(-1) rotate(8deg);opacity:.3}
+
+/* T-1 day: light and colour break apart; the glass itself remains motionless. */
+.cosmic-countdown[data-stage="one"]{background:radial-gradient(ellipse at 48% 48%,rgba(104,27,135,.72),transparent 34%),radial-gradient(ellipse at 12% 12%,rgba(91,31,177,.68),transparent 43%),radial-gradient(ellipse at 86% 78%,rgba(221,29,75,.58),transparent 44%),radial-gradient(ellipse at 42% 100%,rgba(105,19,95,.48),transparent 48%),#08020e}
+.cosmic-countdown[data-stage="one"]::before{background:linear-gradient(125deg,rgba(105,23,179,.25),transparent 35%,rgba(230,34,91,.22)),radial-gradient(ellipse at center,transparent 16%,rgba(0,0,0,.48) 100%);animation:rift-colour-bloom 12s ease-in-out infinite alternate}
+.cosmic-countdown[data-stage="one"] .cosmic-countdown-nebula-a{background:radial-gradient(ellipse,#8e2cff 0%,#5620b1 44%,transparent 74%);opacity:.78;filter:blur(48px)}
+.cosmic-countdown[data-stage="one"] .cosmic-countdown-nebula-b{background:radial-gradient(ellipse,#f12d68 0%,#8b1c83 44%,transparent 76%);opacity:.82;filter:blur(46px)}
+.cosmic-countdown[data-stage="one"] .cosmic-countdown-rift{width:min(90vw,1050px);height:120%;opacity:.52;filter:drop-shadow(0 0 32px rgba(255,231,255,.86))}
+.cosmic-countdown[data-stage="one"] .cosmic-countdown-rift::before,.cosmic-countdown[data-stage="one"] .cosmic-countdown-rift::after{opacity:0}
+.cosmic-countdown[data-stage="one"] .rift-core{background:radial-gradient(ellipse,rgba(6,2,16,.2),rgba(3,2,13,.66) 65%,transparent 80%)}
+.cosmic-countdown[data-stage="one"] .rift-edge{top:8%;height:84%;width:31%;opacity:.72;background:linear-gradient(180deg,transparent,rgba(207,154,255,.7),rgba(255,250,255,.92),rgba(255,88,153,.65),transparent);filter:drop-shadow(0 0 22px rgba(255,218,255,.9))}
+.cosmic-countdown[data-stage="one"] .rift-edge-left{left:17%;transform:rotate(11deg)}
+.cosmic-countdown[data-stage="one"] .rift-edge-right{right:17%;transform:scaleX(-1) rotate(-13deg);opacity:.62}
+.cosmic-countdown[data-stage="one"] .cosmic-time-value{text-shadow:0 0 18px rgba(224,190,255,.95),0 0 48px rgba(180,74,255,.72),0 0 100px rgba(250,54,117,.42)}
+@keyframes rift-colour-bloom{0%{filter:saturate(1.05) brightness(.92)}100%{filter:saturate(1.55) brightness(1.12)}}
+
+@media(max-width:560px){
+  .cosmic-countdown{min-height:540px}
+  .cosmic-countdown-values{gap:7px}
+  .cosmic-time-unit{gap:10px}
+  .cosmic-time-value{font-size:clamp(2rem,10vw,3.6rem);letter-spacing:-.1em}
+  .cosmic-time-label{font-size:7px;letter-spacing:.12em}
+  .cosmic-countdown-rift{width:85vw}
+  .cosmic-countdown-coordinate{bottom:17px;font-size:7px;letter-spacing:.08em}
+  .cosmic-countdown[data-stage="five"] .cosmic-countdown-rift{width:96vw;height:92vw}
+  .cosmic-countdown[data-stage="five"] .cosmic-countdown-rift::before{height:65%}
+  .cosmic-countdown[data-stage="five"] .cosmic-countdown-rift::after{height:48%;width:84%}
+  .cosmic-countdown[data-stage="one"] .rift-edge{width:44%}
+}
+@media(prefers-reduced-motion:reduce){
+  .cosmic-countdown,.cosmic-countdown-nebula,.cosmic-countdown-rift{transition:none}
+  .cosmic-time-separator,.cosmic-countdown[data-stage="one"]::before{animation:none}
+}
