@@ -1,17 +1,27 @@
 (() => {
   "use strict";
-  const lanesHost=document.getElementById("story-lanes");
-  const treeContent=document.getElementById("story-tree-content");
-  const connectionsSvg=document.getElementById("story-connections");
+
+  const svg=document.getElementById("story-graph");
+  const camera=document.getElementById("story-graph-camera");
+  const edgeLayer=document.getElementById("story-edge-layer");
+  const nodeLayer=document.getElementById("story-node-layer");
   const detailHost=document.getElementById("story-detail");
   const searchInput=document.getElementById("story-search");
   const filterSelect=document.getElementById("story-filter");
   const resetButton=document.getElementById("story-reset");
-  const visibleCount=document.getElementById("story-visible-count");
-  const pointCount=document.getElementById("story-point-count");
+  const countLabel=document.getElementById("story-visible-count");
+  const zoomLabel=document.getElementById("story-graph-zoom");
   const sceneCount=document.getElementById("story-scene-count");
+  const pointCount=document.getElementById("story-point-count");
   const coverageNote=document.getElementById("story-coverage-note");
-  const scrollHost=document.getElementById("story-map-scroll");
+  const zoomIn=document.getElementById("story-zoom-in");
+  const zoomOut=document.getElementById("story-zoom-out");
+  const fitButton=document.getElementById("story-graph-fit");
+  const viewport=document.getElementById("story-graph-viewport");
+
+  const SVG_NS="http://www.w3.org/2000/svg";
+  const WIDTH=1700,HEIGHT=1100;
+  const palette={copper:"#c87955",steel:"#91a8b5",gold:"#c6aa77",sage:"#8eaaa0"};
 
   const escapeHtml=(value)=>String(value==null?"":value).replace(/[&<>"']/g,(char)=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -19,7 +29,145 @@
   const normalise=(value)=>String(value||"").toLocaleLowerCase("tr-TR")
     .normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
 
-  let data=null,selectedId="scene-50",visibleNodes=[],allEdges=[];
+  let data=null;
+  let nodes=[];
+  let edges=[];
+  let nodeElements=new Map();
+  let edgeElements=[];
+  let selectedId="scene-50";
+  let visibleIds=new Set();
+  let searchMatches=new Set();
+  let cameraState={x:0,y:0,scale:1};
+  let interaction=null;
+  let pointers=new Map();
+
+  const threadById=(id)=>data.threads.find((thread)=>thread.id===id);
+  const getViewBox=()=>({width:WIDTH,height:HEIGHT});
+
+  const buildEdges=()=>{
+    const result=[],byThread=new Map();
+    data.nodes.forEach((node)=>{
+      if(!byThread.has(node.thread))byThread.set(node.thread,[]);
+      byThread.get(node.thread).push(node);
+    });
+    byThread.forEach((items)=>{
+      items.sort((a,b)=>a.scene-b.scene);
+      for(let i=1;i<items.length;i+=1){
+        result.push({from:items[i-1].id,to:items[i].id,kind:"sequence"});
+      }
+    });
+    (data.connections||[]).forEach((edge)=>result.push(edge));
+    return result;
+  };
+
+  const layoutNodes=()=>{
+    const anchors={
+      oguz:{x:350,y:315},
+      state:{x:1220,y:315},
+      school:{x:1040,y:825},
+      research:{x:370,y:850}
+    };
+    const perThread=new Map();
+    data.nodes.forEach((node)=>{
+      if(!perThread.has(node.thread))perThread.set(node.thread,[]);
+      perThread.get(node.thread).push(node);
+    });
+
+    nodes=data.nodes.map((source)=>{
+      const node={...source};
+      const list=perThread.get(node.thread);
+      const index=list.findIndex((item)=>item.id===node.id);
+      const anchor=anchors[node.thread]||{x:850,y:550};
+      const angle=index*2.399963229728653;
+      const radius=27+Math.sqrt(index+1)*31;
+      node.x=anchor.x+Math.cos(angle)*radius;
+      node.y=anchor.y+Math.sin(angle)*radius;
+      node.anchorX=anchor.x;
+      node.anchorY=anchor.y;
+      node.degree=0;
+      node.radius=5;
+      return node;
+    });
+
+    const byId=new Map(nodes.map((node)=>[node.id,node]));
+    edges.forEach((edge)=>{
+      const a=byId.get(edge.from),b=byId.get(edge.to);
+      if(a&&b){a.degree+=1;b.degree+=1;}
+    });
+    nodes.forEach((node)=>{node.radius=4.8+Math.min(node.degree,4)*1.15;});
+
+    // A lightweight force layout: connected scenes attract each other while
+    // nearby nodes repel. The four narrative groups retain separate centres.
+    for(let iteration=0;iteration<360;iteration+=1){
+      const alpha=1-iteration/360;
+      edges.forEach((edge)=>{
+        const a=byId.get(edge.from),b=byId.get(edge.to);
+        if(!a||!b)return;
+        const dx=b.x-a.x,dy=b.y-a.y;
+        const distance=Math.max(1,Math.hypot(dx,dy));
+        const desired=edge.kind==="cross"?245:88;
+        const strength=edge.kind==="cross"?.00055:.018;
+        const force=(distance-desired)*strength*alpha;
+        const fx=dx/distance*force,fy=dy/distance*force;
+        a.x+=fx;a.y+=fy;b.x-=fx;b.y-=fy;
+      });
+
+      for(let i=0;i<nodes.length;i+=1){
+        const a=nodes[i];
+        for(let j=i+1;j<nodes.length;j+=1){
+          const b=nodes[j];
+          let dx=b.x-a.x,dy=b.y-a.y;
+          let distance=Math.hypot(dx,dy);
+          if(distance<.01){dx=.01;dy=.01;distance=.014;}
+          const minimum=72;
+          if(distance<minimum){
+            const force=(minimum-distance)*.027*alpha;
+            const fx=dx/distance*force,fy=dy/distance*force;
+            a.x-=fx;a.y-=fy;b.x+=fx;b.y+=fy;
+          }else{
+            const force=(1050/(distance*distance))*alpha;
+            const fx=dx/distance*force,fy=dy/distance*force;
+            a.x-=fx;a.y-=fy;b.x+=fx;b.y+=fy;
+          }
+        }
+      }
+
+      nodes.forEach((node)=>{
+        node.x+=(node.anchorX-node.x)*.0018*alpha;
+        node.y+=(node.anchorY-node.y)*.0018*alpha;
+      });
+    }
+
+    // Fit the force layout into the SVG coordinate space with a clear margin.
+    const minX=Math.min(...nodes.map((node)=>node.x));
+    const maxX=Math.max(...nodes.map((node)=>node.x));
+    const minY=Math.min(...nodes.map((node)=>node.y));
+    const maxY=Math.max(...nodes.map((node)=>node.y));
+    const rangeX=Math.max(1,maxX-minX),rangeY=Math.max(1,maxY-minY);
+    const factor=Math.min((WIDTH-260)/rangeX,(HEIGHT-220)/rangeY);
+    const centerX=(minX+maxX)/2,centerY=(minY+maxY)/2;
+    nodes.forEach((node)=>{
+      node.x=(node.x-centerX)*factor+WIDTH/2;
+      node.y=(node.y-centerY)*factor+HEIGHT/2;
+    });
+  };
+
+  const updateCamera=()=>{
+    camera.setAttribute("transform","translate("+cameraState.x+" "+cameraState.y+") scale("+cameraState.scale+")");
+    zoomLabel.textContent="GÖRÜNÜM %"+Math.round(cameraState.scale*100);
+  };
+
+  const fitGraph=()=>{
+    cameraState={x:0,y:0,scale:1};
+    updateCamera();
+  };
+
+  const graphPointFromPointer=(event)=>{
+    const rect=svg.getBoundingClientRect();
+    const x=(event.clientX-rect.left)*WIDTH/rect.width;
+    const y=(event.clientY-rect.top)*HEIGHT/rect.height;
+    return {x:(x-cameraState.x)/cameraState.scale,y:(y-cameraState.y)/cameraState.scale};
+  };
 
   const setEmptyDetail=(message)=>{
     detailHost.innerHTML='<div class="story-detail-empty"><span class="story-detail-mark">AOD / 1985</span><p>'+
@@ -27,42 +175,61 @@
       '</p><small>Seçtiğin sahnenin özeti ve hikâye içindeki bağlantıları burada gösterilecek.</small></div>';
   };
 
-  const threadById=(id)=>data.threads.find((thread)=>thread.id===id);
+  const updateNodeEmphasis=()=>{
+    const neighbourIds=new Set();
+    edges.forEach((edge)=>{
+      if(edge.from===selectedId)neighbourIds.add(edge.to);
+      if(edge.to===selectedId)neighbourIds.add(edge.from);
+    });
+    const query=normalise(searchInput.value.trim());
+    searchMatches=new Set(query?nodes.filter((node)=>{
+      const thread=threadById(node.thread);
+      return normalise([node.title,node.summary,node.date,node.time,node.scene,thread?thread.title:"",thread?thread.name:""].join(" ")).includes(query);
+    }).map((node)=>node.id):[]);
 
-  const buildEdges=()=>{
-    const edges=[],byThread=new Map();
-    data.nodes.forEach((node)=>{
-      if(!byThread.has(node.thread))byThread.set(node.thread,[]);
-      byThread.get(node.thread).push(node);
+    nodeElements.forEach((element,id)=>{
+      const isSelected=id===selectedId;
+      const isNeighbour=neighbourIds.has(id);
+      const dimBySelection=Boolean(selectedId)&&!isSelected&&!isNeighbour;
+      const dimBySearch=Boolean(query)&&!searchMatches.has(id);
+      element.classList.toggle("is-selected",isSelected);
+      element.classList.toggle("is-neighbour",isNeighbour);
+      element.classList.toggle("is-dimmed",dimBySelection||dimBySearch);
+      element.classList.toggle("is-search-match",searchMatches.has(id));
     });
-    byThread.forEach((nodes)=>{
-      nodes.sort((a,b)=>a.scene-b.scene);
-      for(let i=1;i<nodes.length;i+=1)edges.push({from:nodes[i-1].id,to:nodes[i].id,kind:"sequence"});
+
+    edgeElements.forEach(({element,edge})=>{
+      const linked=edge.from===selectedId||edge.to===selectedId;
+      const dimBySelection=Boolean(selectedId)&&!linked;
+      const dimBySearch=Boolean(query)&&!searchMatches.has(edge.from)&&!searchMatches.has(edge.to);
+      element.classList.toggle("is-highlighted",linked);
+      element.classList.toggle("is-dimmed",dimBySelection||dimBySearch);
     });
-    (data.connections||[]).forEach((edge)=>edges.push(edge));
-    return edges;
   };
 
   const renderDetail=(node)=>{
     if(!node){setEmptyDetail("Aradığın sahne bu görünümde bulunamadı.");return;}
     const thread=threadById(node.thread),neighbours=[];
-    allEdges.forEach((edge)=>{
+    edges.forEach((edge)=>{
       if(edge.from===node.id){
-        const linked=data.nodes.find((item)=>item.id===edge.to);
-        if(linked)neighbours.push({node:linked,label:edge.kind==="cross"?"Kesişen hat":"Sonraki sahne"});
+        const linked=nodes.find((item)=>item.id===edge.to);
+        if(linked)neighbours.push({node:linked,label:edge.kind==="cross"?"Diğer hikâye hattı":"Sonraki sahne"});
       }
       if(edge.to===node.id){
-        const linked=data.nodes.find((item)=>item.id===edge.from);
-        if(linked)neighbours.push({node:linked,label:edge.kind==="cross"?"Bağlantılı gelişme":"Önceki sahne"});
+        const linked=nodes.find((item)=>item.id===edge.from);
+        if(linked)neighbours.push({node:linked,label:edge.kind==="cross"?"Diğer hikâye hattı":"Önceki sahne"});
       }
     });
-    const unique=[],seen=new Set();
-    neighbours.forEach((item)=>{if(!seen.has(item.node.id)){seen.add(item.node.id);unique.push(item);}});
+    const seen=new Set();
+    const unique=neighbours.filter((item)=>{
+      if(seen.has(item.node.id))return false;
+      seen.add(item.node.id);return true;
+    });
     const linksMarkup=unique.length?unique.map((item)=>
       '<button class="story-detail-link" type="button" data-story-related="'+escapeHtml(item.node.id)+'">'+
       '<span>'+escapeHtml(item.label)+' / '+String(item.node.scene).padStart(2,"0")+'. sahne</span><br>'+
       escapeHtml(item.node.title)+'</button>'
-    ).join(""):'<p class="story-detail-summary">Bu nokta, haritada kendi hikâye hattının başlangıcı olarak duruyor.</p>';
+    ).join(""):'<p class="story-detail-summary">Bu noktanın doğrudan bağlantılı başka bir sahnesi bulunmuyor.</p>';
 
     detailHost.innerHTML=
       '<div class="story-detail-main">'+
@@ -71,107 +238,197 @@
         '<p class="story-detail-meta"><span>'+escapeHtml(node.date)+'</span><span>'+escapeHtml(node.time||"Saat belirtilmemiş")+'</span><span>'+escapeHtml(thread?thread.title:"")+'</span></p>'+
         '<p class="story-detail-summary">'+escapeHtml(node.summary)+'</p>'+
       '</div>'+
-      '<aside class="story-detail-side"><p class="story-detail-side-label">BU NOKTANIN BAĞLANTILARI</p>'+
+      '<aside class="story-detail-side"><p class="story-detail-side-label">BAĞLANTILI NOKTALAR</p>'+
         '<div class="story-detail-links">'+linksMarkup+'</div></aside>';
 
     detailHost.querySelectorAll("[data-story-related]").forEach((button)=>{
-      button.addEventListener("click",()=>selectNode(button.dataset.storyRelated,true));
+      button.addEventListener("click",()=>{
+        selectNode(button.dataset.storyRelated);
+        focusNode(button.dataset.storyRelated);
+      });
     });
   };
 
-  const selectNode=(id,moveToNode)=>{
-    const node=data.nodes.find((item)=>item.id===id);
-    if(!node)return;
+  const selectNode=(id)=>{
+    const node=nodes.find((item)=>item.id===id);
+    if(!node||!visibleIds.has(id))return;
     selectedId=id;
-    document.querySelectorAll(".story-node").forEach((button)=>{
-      const selected=button.dataset.storyNode===id;
-      button.classList.toggle("is-selected",selected);
-      button.setAttribute("aria-pressed",String(selected));
-    });
     renderDetail(node);
-    if(moveToNode){
-      const button=document.querySelector('[data-story-node="'+id+'"]');
-      if(button)button.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});
-    }
+    updateNodeEmphasis();
   };
 
-  const drawConnections=()=>{
-    if(!treeContent||!connectionsSvg)return;
-    const bounds=treeContent.getBoundingClientRect();
-    const width=Math.max(treeContent.scrollWidth,bounds.width);
-    const height=Math.max(treeContent.scrollHeight,bounds.height);
-    connectionsSvg.setAttribute("viewBox","0 0 "+width+" "+height);
-    connectionsSvg.setAttribute("width",String(width));
-    connectionsSvg.setAttribute("height",String(height));
-    connectionsSvg.style.width=width+"px";
-    connectionsSvg.style.height=height+"px";
-    const visibleIds=new Set(visibleNodes.map((node)=>node.id)),paths=[],used=new Set();
+  const focusNode=(id)=>{
+    const node=nodes.find((item)=>item.id===id);
+    if(!node)return;
+    const scale=Math.max(cameraState.scale,1.45);
+    cameraState.scale=Math.min(3.4,scale);
+    cameraState.x=WIDTH/2-node.x*cameraState.scale;
+    cameraState.y=HEIGHT/2-node.y*cameraState.scale;
+    updateCamera();
+  };
 
-    allEdges.forEach((edge)=>{
-      if(!visibleIds.has(edge.from)||!visibleIds.has(edge.to))return;
-      const key=edge.from+">"+edge.to;
-      if(used.has(key))return;
-      used.add(key);
-      const from=document.querySelector('[data-story-node="'+edge.from+'"]');
-      const to=document.querySelector('[data-story-node="'+edge.to+'"]');
-      if(!from||!to)return;
-      const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
-      const x1=a.right-bounds.left,y1=a.top+a.height/2-bounds.top;
-      const x2=b.left-bounds.left,y2=b.top+b.height/2-bounds.top;
-      const span=Math.max(35,Math.abs(x2-x1)*.42),direction=x2>=x1?1:-1;
-      const c1=x1+span*direction,c2=x2-span*direction;
-      const className=edge.kind==="cross"?"story-edge story-edge-cross":"story-edge";
-      paths.push('<path class="'+className+'" d="M '+x1+" "+y1+" C "+c1+" "+y1+", "+c2+" "+y2+", "+x2+" "+y2+'"/>');
+  const createGraphMarkup=()=>{
+    const byId=new Map(nodes.map((node)=>[node.id,node]));
+    edgeLayer.innerHTML=edges.filter((edge)=>visibleIds.has(edge.from)&&visibleIds.has(edge.to)).map((edge)=>{
+      const a=byId.get(edge.from),b=byId.get(edge.to);
+      const edgeClass=edge.kind==="cross"?"story-graph-edge story-graph-edge-cross":"story-graph-edge";
+      return '<line class="'+edgeClass+'" data-edge-from="'+escapeHtml(edge.from)+'" data-edge-to="'+escapeHtml(edge.to)+
+        '" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'"/>';
+    }).join("");
+
+    edgeElements=Array.from(edgeLayer.querySelectorAll("[data-edge-from]")).map((element)=>{
+      const edge=edges.find((item)=>item.from===element.dataset.edgeFrom&&item.to===element.dataset.edgeTo);
+      return {element,edge};
     });
-    connectionsSvg.innerHTML=paths.join("");
+
+    nodeLayer.innerHTML=nodes.filter((node)=>visibleIds.has(node.id)).map((node)=>{
+      const thread=threadById(node.thread);
+      const color=palette[thread?thread.tone:""]||"#c9aa79";
+      const radius=node.radius;
+      return '<g class="story-graph-node" data-story-node="'+escapeHtml(node.id)+'" data-thread="'+escapeHtml(node.thread)+
+        '" tabindex="0" role="button" aria-label="Sahne '+node.scene+': '+escapeHtml(node.title)+
+        '" style="color:'+color+'">'+
+        '<circle cx="'+node.x+'" cy="'+node.y+'" r="'+radius+'" fill="'+color+'"/>'+
+        '<text x="'+(node.x+radius+10)+'" y="'+(node.y+5)+'">'+escapeHtml(node.title)+'</text>'+
+        '<title>'+escapeHtml("Sahne "+node.scene+" · "+node.date+" · "+node.title)+'</title>'+
+        '</g>';
+    }).join("");
+
+    nodeElements=new Map(Array.from(nodeLayer.querySelectorAll("[data-story-node]")).map((element)=>[element.dataset.storyNode,element]));
+    nodeElements.forEach((element,id)=>{
+      element.addEventListener("click",(event)=>{
+        if(interaction&&interaction.moved)return;
+        selectNode(id);
+      });
+      element.addEventListener("keydown",(event)=>{
+        if(event.key==="Enter"||event.key===" "){
+          event.preventDefault();selectNode(id);
+        }
+      });
+    });
+    updateNodeEmphasis();
   };
 
   const render=()=>{
-    const query=normalise(searchInput.value.trim()),threadFilter=filterSelect.value;
-    visibleNodes=data.nodes.filter((node)=>{
-      if(threadFilter&&node.thread!==threadFilter)return false;
-      if(!query)return true;
-      const thread=threadById(node.thread);
-      const content=normalise([node.title,node.summary,node.date,node.time,thread?thread.title:"",thread?thread.name:"",node.scene].join(" "));
-      return content.includes(query);
-    });
-
-    const visibleThreads=data.threads.filter((thread)=>visibleNodes.some((node)=>node.thread===thread.id));
-    if(!visibleNodes.length){
-      lanesHost.innerHTML='<p class="story-no-results">Bu aramayla eşleşen bir gelişme bulunamadı.</p>';
-      connectionsSvg.innerHTML="";
-      visibleCount.textContent="0 / "+data.meta.sceneCount+" SAHNE GÖSTERİLİYOR";
-      setEmptyDetail("Eşleşen bir sahne bulunamadı.");
-      return;
+    const filter=filterSelect.value;
+    visibleIds=new Set(nodes.filter((node)=>!filter||node.thread===filter).map((node)=>node.id));
+    createGraphMarkup();
+    countLabel.textContent=visibleIds.size+" / "+data.meta.sceneCount+" SAHNE GÖSTERİLİYOR";
+    if(!visibleIds.has(selectedId)){
+      const first=nodes.find((node)=>visibleIds.has(node.id));
+      selectedId=first?first.id:null;
     }
+    if(selectedId){
+      const node=nodes.find((item)=>item.id===selectedId);
+      renderDetail(node);
+    }else{
+      setEmptyDetail("Bu hikâye hattında henüz kayıt yok.");
+    }
+    updateNodeEmphasis();
+    fitGraph();
+  };
 
-    lanesHost.innerHTML=visibleThreads.map((thread)=>{
-      const nodes=visibleNodes.filter((node)=>node.thread===thread.id).sort((a,b)=>a.scene-b.scene);
-      const cards=nodes.map((node)=>
-        '<button class="story-node" type="button" data-story-node="'+escapeHtml(node.id)+'" aria-pressed="false">'+
-          '<span class="story-node-top"><span class="story-node-scene">SAHNE '+String(node.scene).padStart(2,"0")+'</span><i class="story-node-dot" aria-hidden="true"></i></span>'+
-          '<span class="story-node-date">'+escapeHtml(node.date)+(node.time?' / '+escapeHtml(node.time):'')+'</span>'+
-          '<strong class="story-node-title">'+escapeHtml(node.title)+'</strong>'+
-          '<span class="story-node-summary">'+escapeHtml(node.summary)+'</span>'+
-          '<span class="story-node-open">KAYDI AÇ ↗</span>'+
-        '</button>'
-      ).join("");
-      return '<section class="story-lane" data-thread="'+escapeHtml(thread.id)+'" data-tone="'+escapeHtml(thread.tone)+'" aria-label="'+escapeHtml(thread.title)+'">'+
-        '<div class="story-lane-label">'+
-          '<span class="story-lane-number">'+escapeHtml(thread.number)+' / HİKÂYE HATTI</span>'+
-          '<strong class="story-lane-title">'+escapeHtml(thread.title)+'</strong>'+
-          '<span class="story-lane-name">'+escapeHtml(thread.name)+'</span>'+
-          '<p class="story-lane-description">'+escapeHtml(thread.description)+'</p>'+
-        '</div><div class="story-track">'+cards+'</div></section>';
-    }).join("");
+  const zoomAt=(clientX,clientY,factor)=>{
+    const rect=svg.getBoundingClientRect();
+    const px=(clientX-rect.left)*WIDTH/rect.width;
+    const py=(clientY-rect.top)*HEIGHT/rect.height;
+    const oldScale=cameraState.scale;
+    const newScale=Math.max(.45,Math.min(3.8,oldScale*factor));
+    const ratio=newScale/oldScale;
+    cameraState.x=px-(px-cameraState.x)*ratio;
+    cameraState.y=py-(py-cameraState.y)*ratio;
+    cameraState.scale=newScale;
+    updateCamera();
+  };
 
-    lanesHost.querySelectorAll("[data-story-node]").forEach((button)=>{
-      button.addEventListener("click",()=>selectNode(button.dataset.storyNode,false));
+  const zoomFromCenter=(factor)=>{
+    const rect=svg.getBoundingClientRect();
+    zoomAt(rect.left+rect.width/2,rect.top+rect.height/2,factor);
+  };
+
+  const renderSearchState=()=>{
+    updateNodeEmphasis();
+    const query=normalise(searchInput.value.trim());
+    if(query&&searchMatches.size){
+      const first=nodes.find((node)=>searchMatches.has(node.id));
+      if(first)selectNode(first.id);
+    }
+  };
+
+  const bindPointerEvents=()=>{
+    svg.addEventListener("pointerdown",(event)=>{
+      if(event.button!==undefined&&event.button!==0)return;
+      const nodeElement=event.target.closest?event.target.closest("[data-story-node]"):null;
+      interaction={
+        kind:nodeElement?"node":"pan",
+        id:nodeElement?nodeElement.dataset.storyNode:null,
+        pointerId:event.pointerId,
+        startX:event.clientX,startY:event.clientY,
+        lastX:event.clientX,lastY:event.clientY,
+        startCamera:{...cameraState},
+        moved:false,
+        startNode:nodeElement?nodes.find((node)=>node.id===nodeElement.dataset.storyNode):null,
+        startGraphPoint:graphPointFromPointer(event)
+      };
+      if(interaction.startNode){
+        interaction.startNodeX=interaction.startNode.x;
+        interaction.startNodeY=interaction.startNode.y;
+      }
+      svg.setPointerCapture(event.pointerId);
+      if(interaction.kind==="pan")viewport.classList.add("is-panning");
     });
-    visibleCount.textContent=visibleNodes.length+" / "+data.meta.sceneCount+" SAHNE GÖSTERİLİYOR";
-    if(!visibleNodes.some((node)=>node.id===selectedId))selectedId=visibleNodes[visibleNodes.length-1].id;
-    selectNode(selectedId,false);
-    requestAnimationFrame(()=>requestAnimationFrame(drawConnections));
+
+    svg.addEventListener("pointermove",(event)=>{
+      if(!interaction||interaction.pointerId!==event.pointerId)return;
+      const dx=event.clientX-interaction.startX,dy=event.clientY-interaction.startY;
+      if(Math.hypot(dx,dy)>3)interaction.moved=true;
+      if(!interaction.moved)return;
+
+      if(interaction.kind==="pan"){
+        const rect=svg.getBoundingClientRect();
+        cameraState.x=interaction.startCamera.x+dx*WIDTH/rect.width;
+        cameraState.y=interaction.startCamera.y+dy*HEIGHT/rect.height;
+        updateCamera();
+      }else if(interaction.kind==="node"&&interaction.startNode){
+        const point=graphPointFromPointer(event);
+        interaction.startNode.x=point.x;
+        interaction.startNode.y=point.y;
+        const element=nodeElements.get(interaction.id);
+        if(element){
+          const circle=element.querySelector("circle");
+          const label=element.querySelector("text");
+          circle.setAttribute("cx",point.x);circle.setAttribute("cy",point.y);
+          label.setAttribute("x",point.x+interaction.startNode.radius+10);
+          label.setAttribute("y",point.y+5);
+          const title=element.querySelector("title");
+          // The node is moved visually; its existing title and event identity remain unchanged.
+        }
+        edgeElements.forEach(({element,edge})=>{
+          if(edge.from===interaction.id){
+            element.setAttribute("x1",point.x);element.setAttribute("y1",point.y);
+          }
+          if(edge.to===interaction.id){
+            element.setAttribute("x2",point.x);element.setAttribute("y2",point.y);
+          }
+        });
+      }
+      interaction.lastX=event.clientX;interaction.lastY=event.clientY;
+    });
+
+    const finish=(event)=>{
+      if(!interaction||interaction.pointerId!==event.pointerId)return;
+      const previous=interaction;
+      interaction=null;
+      viewport.classList.remove("is-panning");
+      if(previous.kind==="node"&&!previous.moved&&previous.id)selectNode(previous.id);
+      if(previous.kind==="node"&&previous.moved)updateNodeEmphasis();
+    };
+    svg.addEventListener("pointerup",finish);
+    svg.addEventListener("pointercancel",finish);
+    svg.addEventListener("wheel",(event)=>{
+      event.preventDefault();
+      zoomAt(event.clientX,event.clientY,event.deltaY<0?1.12:.89);
+    },{passive:false});
   };
 
   const init=async()=>{
@@ -179,30 +436,33 @@
       const response=await fetch("story-development.json",{cache:"no-store"});
       if(!response.ok)throw new Error("Hikâye verisi alınamadı ("+response.status+").");
       data=await response.json();
-      allEdges=buildEdges();
+      edges=buildEdges();
+      layoutNodes();
+
       sceneCount.textContent=String(data.meta.sceneCount);
       pointCount.textContent=String(data.meta.mappedPoints);
       coverageNote.textContent=data.meta.note;
       filterSelect.innerHTML='<option value="">Tüm hikâye hatları</option>'+data.threads.map((thread)=>
         '<option value="'+escapeHtml(thread.id)+'">'+escapeHtml(thread.title)+'</option>'
       ).join("");
-      searchInput.addEventListener("input",render);
+
+      searchInput.addEventListener("input",renderSearchState);
       filterSelect.addEventListener("change",render);
       resetButton.addEventListener("click",()=>{
-        searchInput.value="";filterSelect.value="";selectedId="scene-50";render();
-        scrollHost.scrollTo({left:0,top:0,behavior:"smooth"});
+        searchInput.value="";filterSelect.value="";selectedId="scene-50";
+        render();
       });
-      window.addEventListener("resize",()=>requestAnimationFrame(drawConnections));
-      if(window.ResizeObserver){
-        const observer=new ResizeObserver(()=>requestAnimationFrame(drawConnections));
-        observer.observe(treeContent);
-      }
+      zoomIn.addEventListener("click",()=>zoomFromCenter(1.22));
+      zoomOut.addEventListener("click",()=>zoomFromCenter(.82));
+      fitButton.addEventListener("click",fitGraph);
+      bindPointerEvents();
       render();
     }catch(error){
-      lanesHost.innerHTML='<p class="story-no-results">Hikâye ağacı yüklenemedi. Sayfayı yenileyerek tekrar deneyebilirsin.</p>';
+      countLabel.textContent="HİKÂYE HARİTASI YÜKLENEMEDİ";
       setEmptyDetail("Kayıt dosyasına erişilemedi.");
       console.error(error);
     }
   };
-  if(lanesHost&&treeContent&&detailHost&&searchInput&&filterSelect&&resetButton)init();
+
+  if(svg&&camera&&edgeLayer&&nodeLayer&&detailHost&&searchInput&&filterSelect&&resetButton)init();
 })();
