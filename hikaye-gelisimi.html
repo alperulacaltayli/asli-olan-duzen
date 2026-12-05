@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=EB+Garamond:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/story-tree.css?v=20261205-storytree">
-  <script src="assets/js/story-tree.js?v=20261205-storytree" defer></script>
+  <link rel="stylesheet" href="assets/css/story-tree.css?v=20261205-obsidian-graph">
+  <script src="assets/js/story-tree.js?v=20261205-obsidian-graph" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">İçeriğe geç</a>
@@ -84,6 +84,8 @@
         </div>
         <div class="story-graph-viewport" id="story-graph-viewport">
           <svg class="story-graph" id="story-graph" viewBox="0 0 1700 1100" role="img" aria-label="Birbirine bağlantılarla bağlanmış hikâye düğümleri. Haritayı sürükleyerek taşı, fare tekerleğiyle yakınlaştır.">
+            <defs><pattern id="story-graph-dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="rgba(174,190,180,.12)"/></pattern></defs>
+            <rect class="story-graph-background" width="1700" height="1100" fill="url(#story-graph-dots)"/>
             <g id="story-graph-camera">
               <g id="story-edge-layer"></g>
               <g id="story-node-layer"></g>
