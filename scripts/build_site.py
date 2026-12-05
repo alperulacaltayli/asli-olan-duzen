@@ -490,7 +490,7 @@ def build() -> None:
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
 
-    for filename in ("index.html", "galeri.html", "sesler.html", "nufus.html", "dosya-merkezi.html", "required-files.json", "404.html", "robots.txt", "sitemap.xml"):
+    for filename in ("index.html", "galeri.html", "sesler.html", "nufus.html", "hikaye-gelisimi.html", "story-development.json", "dosya-merkezi.html", "required-files.json", "404.html", "robots.txt", "sitemap.xml"):
         source = ROOT / filename
         if source.is_file():
             shutil.copy2(source, DIST / filename)
