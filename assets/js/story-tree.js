@@ -200,7 +200,7 @@
     nodeElements.forEach((element,id)=>{
       const isSelected=id===selectedId;
       const isNeighbour=neighbourIds.has(id);
-      const dimBySelection=Boolean(selectedId)&&!isSelected&&!isNeighbour;
+      const dimBySelection=Boolean(selectedId)&&!query&&!isSelected&&!isNeighbour;
       const dimBySearch=Boolean(query)&&!searchMatches.has(id);
       element.classList.toggle("is-selected",isSelected);
       element.classList.toggle("is-neighbour",isNeighbour);
@@ -210,7 +210,7 @@
 
     edgeElements.forEach(({element,edge})=>{
       const linked=edge.from===selectedId||edge.to===selectedId;
-      const dimBySelection=Boolean(selectedId)&&!linked;
+      const dimBySelection=Boolean(selectedId)&&!query&&!linked;
       const dimBySearch=Boolean(query)&&!searchMatches.has(edge.from)&&!searchMatches.has(edge.to);
       element.classList.toggle("is-highlighted",linked);
       element.classList.toggle("is-dimmed",dimBySelection||dimBySearch);
