@@ -499,49 +499,25 @@
       "from": "scene-37",
       "to": "scene-39",
       "kind": "cross",
-      "label": "Hava olaylarına ilişkin haberin diğer hatta yansıması"
-    },
-    {
-      "from": "scene-37",
-      "to": "scene-40",
-      "kind": "cross",
-      "label": "Gök Kutup gözlemlerinin devamı"
+      "label": "Gök Kutup'taki hava gözlemlerinin Tomris ve Asena'nın gündemine yansıması"
     },
     {
       "from": "scene-38",
       "to": "scene-41",
       "kind": "cross",
-      "label": "Cengiz'in evden ayrılışı"
+      "label": "Oğuz'un aile hattından Cengiz'in Ankara yolculuğuna"
     },
     {
       "from": "scene-41",
       "to": "scene-44",
       "kind": "cross",
-      "label": "Cengiz'in gidişinin Oğuz'un evine yansıması"
-    },
-    {
-      "from": "scene-35",
-      "to": "scene-43",
-      "kind": "cross",
-      "label": "Cengiz–Mete hattının sürmesi"
+      "label": "Cengiz'in gidişinin Oğuz'un evindeki karşılığı"
     },
     {
       "from": "scene-06",
       "to": "scene-47",
       "kind": "cross",
-      "label": "Alper ve İsmail'in okuldan müzakereye uzanan hattı"
-    },
-    {
-      "from": "scene-45",
-      "to": "scene-48",
-      "kind": "cross",
-      "label": "Tomris'in hazırlığından merkezdeki buluşmaya"
-    },
-    {
-      "from": "scene-47",
-      "to": "scene-48",
-      "kind": "cross",
-      "label": "İrfan temsilcilerinin merkeze gelişi"
+      "label": "Alper ve İsmail'in okul arkadaşlığından müzakere gününe"
     }
   ]
 }
