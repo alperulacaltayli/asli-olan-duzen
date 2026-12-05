@@ -162,11 +162,21 @@
     updateCamera();
   };
 
-  const graphPointFromPointer=(event)=>{
+  const clientToSvg=(event)=>{
     const rect=svg.getBoundingClientRect();
-    const x=(event.clientX-rect.left)*WIDTH/rect.width;
-    const y=(event.clientY-rect.top)*HEIGHT/rect.height;
-    return {x:(x-cameraState.x)/cameraState.scale,y:(y-cameraState.y)/cameraState.scale};
+    const unitScale=Math.min(rect.width/WIDTH,rect.height/HEIGHT);
+    const drawnWidth=WIDTH*unitScale,drawnHeight=HEIGHT*unitScale;
+    const offsetX=(rect.width-drawnWidth)/2,offsetY=(rect.height-drawnHeight)/2;
+    return {
+      x:(event.clientX-rect.left-offsetX)/unitScale,
+      y:(event.clientY-rect.top-offsetY)/unitScale,
+      unitScale
+    };
+  };
+
+  const graphPointFromPointer=(event)=>{
+    const point=clientToSvg(event);
+    return {x:(point.x-cameraState.x)/cameraState.scale,y:(point.y-cameraState.y)/cameraState.scale};
   };
 
   const setEmptyDetail=(message)=>{
@@ -329,9 +339,8 @@
   };
 
   const zoomAt=(clientX,clientY,factor)=>{
-    const rect=svg.getBoundingClientRect();
-    const px=(clientX-rect.left)*WIDTH/rect.width;
-    const py=(clientY-rect.top)*HEIGHT/rect.height;
+    const point=clientToSvg({clientX,clientY});
+    const px=point.x,py=point.y;
     const oldScale=cameraState.scale;
     const newScale=Math.max(.45,Math.min(3.8,oldScale*factor));
     const ratio=newScale/oldScale;
@@ -385,9 +394,9 @@
       if(!interaction.moved)return;
 
       if(interaction.kind==="pan"){
-        const rect=svg.getBoundingClientRect();
-        cameraState.x=interaction.startCamera.x+dx*WIDTH/rect.width;
-        cameraState.y=interaction.startCamera.y+dy*HEIGHT/rect.height;
+        const point=clientToSvg({clientX:interaction.startX,clientY:interaction.startY});
+        cameraState.x=interaction.startCamera.x+dx/point.unitScale;
+        cameraState.y=interaction.startCamera.y+dy/point.unitScale;
         updateCamera();
       }else if(interaction.kind==="node"&&interaction.startNode){
         const point=graphPointFromPointer(event);
