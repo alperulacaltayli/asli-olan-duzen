@@ -69,17 +69,32 @@
       </div>
 
       <div class="story-map-frame">
-        <div class="story-map-scroll" id="story-map-scroll" tabindex="0" aria-label="Yatay kaydırılabilir hikâye ağacı">
-          <div class="story-tree-content" id="story-tree-content">
-            <svg class="story-connections" id="story-connections" aria-hidden="true"></svg>
-            <div class="story-lanes" id="story-lanes">
-              <p class="story-loading">Hikâye kayıtları yükleniyor...</p>
-            </div>
+        <div class="story-graph-toolbar">
+          <div class="story-graph-legend" aria-label="Hikâye hatları">
+            <span><i class="graph-key graph-key-oguz"></i> Oğuz / Üsküdar</span>
+            <span><i class="graph-key graph-key-state"></i> Devlet / Germania</span>
+            <span><i class="graph-key graph-key-school"></i> Şarkın / İrfan</span>
+            <span><i class="graph-key graph-key-research"></i> Araştırma</span>
           </div>
+          <div class="story-graph-tools" aria-label="Harita kontrolleri">
+            <button type="button" id="story-zoom-out" aria-label="Uzaklaştır" title="Uzaklaştır">−</button>
+            <button type="button" id="story-zoom-in" aria-label="Yakınlaştır" title="Yakınlaştır">+</button>
+            <button type="button" id="story-graph-fit" aria-label="Tüm haritayı göster" title="Tüm haritayı göster">TÜMÜNÜ GÖSTER</button>
+          </div>
+        </div>
+        <div class="story-graph-viewport" id="story-graph-viewport">
+          <svg class="story-graph" id="story-graph" viewBox="0 0 1700 1100" role="img" aria-label="Birbirine bağlantılarla bağlanmış hikâye düğümleri. Haritayı sürükleyerek taşı, fare tekerleğiyle yakınlaştır.">
+            <g id="story-graph-camera">
+              <g id="story-edge-layer"></g>
+              <g id="story-node-layer"></g>
+            </g>
+          </svg>
+          <div class="story-graph-hint">SÜRÜKLE · YAKINLAŞTIR · DÜĞÜM SEÇ</div>
         </div>
         <div class="story-map-footer">
           <span id="story-visible-count">50 / 50 SAHNE GÖSTERİLİYOR</span>
-          <span>YATAY KAYDIRMA: SHIFT + FARE TEKERLEĞİ VEYA ALT KAYDIRMA ÇUBUĞU</span>
+          <span id="story-graph-zoom">GÖRÜNÜM %100</span>
+          <span>HER NOKTA BİR SAHNEYİ TEMSİL EDER</span>
         </div>
       </div>
 
