@@ -1,0 +1,547 @@
+{
+  "meta": {
+    "title": "Hikâye Gelişimi",
+    "coverage": "08–12 Eylül 1985",
+    "lastScene": "50",
+    "lastMoment": "12.09.1985 · 11.24",
+    "sceneCount": 50,
+    "mappedPoints": 50,
+    "note": "Bu ön izleme, çalışma ortamındaki mevcut 1–50. sahneleri kapsar. Metinde henüz yer almayan gelecek olayları içermez."
+  },
+  "threads": [
+    {
+      "id": "oguz",
+      "number": "01",
+      "name": "Üsküdar hattı",
+      "title": "Oğuz, ailesi ve okul çevresi",
+      "description": "Oğuz'un gündelik hayatı, arkadaşlıkları ve evinde giderek büyüyen sorular.",
+      "tone": "copper"
+    },
+    {
+      "id": "state",
+      "number": "02",
+      "name": "Devlet hattı",
+      "title": "Kızıl Orda, Cengiz ve Germania",
+      "description": "Ankara'daki karar odaları, Cengiz Atalay'ın teması ve Germania'daki siyasi gelişmeler.",
+      "tone": "steel"
+    },
+    {
+      "id": "school",
+      "number": "03",
+      "name": "Müzakere hattı",
+      "title": "Şarkın ve İrfan blokları",
+      "description": "Tomris, Asena, Alper ve İsmail'in okul siyaseti içindeki hazırlıkları ve karşılaşmaları.",
+      "tone": "gold"
+    },
+    {
+      "id": "research",
+      "number": "04",
+      "name": "Araştırma hattı",
+      "title": "Polaris ve Gök Kutup",
+      "description": "Hikâyenin ana şehirlerinden uzakta ilerleyen araştırma ve olağandışı gözlem kayıtları.",
+      "tone": "sage"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "scene-01",
+      "scene": 1,
+      "thread": "oguz",
+      "date": "08.09.1985",
+      "time": "09.00",
+      "title": "Oğuz güne başlıyor",
+      "summary": "Üsküdar'daki sıradan bir sabah, Oğuz'un İsmail'le buluşmak üzere evden çıkmasıyla başlar."
+    },
+    {
+      "id": "scene-02",
+      "scene": 2,
+      "thread": "oguz",
+      "date": "08.09.1985",
+      "time": "",
+      "title": "Millet Parkı'nda buluşma",
+      "summary": "Oğuz ve İsmail parkta bir araya gelir. Sohbetleri, yaklaşan okul dönemi ve birlikte yapabilecekleri işler etrafında ilerler."
+    },
+    {
+      "id": "scene-03",
+      "scene": 3,
+      "thread": "oguz",
+      "date": "08.09.1985",
+      "time": "",
+      "title": "Gökyüzündeki uçaklar",
+      "summary": "Oğuz, gördükleri uçakları ailesine sorar. İlk kez, günlük hayatın gerisindeki devlet ve siyaset meselelerine daha yakından bakar."
+    },
+    {
+      "id": "scene-04",
+      "scene": 4,
+      "thread": "oguz",
+      "date": "09.09.1985",
+      "time": "07.00",
+      "title": "Yeni okul yılının sabahı",
+      "summary": "Oğuz yeni eğitim yılının ilk günü için hazırlanır ve Üsküdar'daki okuluna doğru yola çıkar."
+    },
+    {
+      "id": "scene-05",
+      "scene": 5,
+      "thread": "oguz",
+      "date": "09.09.1985",
+      "time": "08.15",
+      "title": "Okul bahçesinde buluşma",
+      "summary": "Okulun açılış kalabalığında Oğuz, İsmail'i bulur. Yeni dönemin düzeni ve öğrenciler arasındaki ilişkiler görünür hâle gelir."
+    },
+    {
+      "id": "scene-06",
+      "scene": 6,
+      "thread": "oguz",
+      "date": "09.09.1985",
+      "time": "08.45",
+      "title": "Aynı sınıfta",
+      "summary": "Oğuz, Alper ve İsmail aynı sınıfta bir araya gelir. Üçlünün okul içindeki yakınlığı ve görev paylaşımı belirginleşir."
+    },
+    {
+      "id": "scene-07",
+      "scene": 7,
+      "thread": "oguz",
+      "date": "09.09.1985",
+      "time": "09.00",
+      "title": "İlk ders ve yeni düzen",
+      "summary": "Murat Erdem'in derse gelişiyle sınıfın yeni dönem düzeni kurulur; Alper'in çevresindeki ekip de öğretmenin dikkatini çeker."
+    },
+    {
+      "id": "scene-08",
+      "scene": 8,
+      "thread": "oguz",
+      "date": "09.09.1985",
+      "time": "11.35",
+      "title": "Sahildeki konuşma",
+      "summary": "Arkadaş grubunun sahildeki konuşması beklenmedik biçimde hareketlenir. Alev ve Aylin, öndeki grubun neyin peşinde olduğunu anlamaya çalışır."
+    },
+    {
+      "id": "scene-09",
+      "scene": 9,
+      "thread": "oguz",
+      "date": "09.09.1985",
+      "time": "14.10",
+      "title": "Uçaklar ve proje",
+      "summary": "Oğuz, önceki gün gördükleri uçakları yeniden düşünür. Arkadaşlar, ellerindeki bilgileri ve üzerinde çalıştıkları fikri bir araya getirir."
+    },
+    {
+      "id": "scene-10",
+      "scene": 10,
+      "thread": "oguz",
+      "date": "09.09.1985",
+      "time": "",
+      "title": "Alper'in çalışma dosyaları",
+      "summary": "Alper ve İsmail, proje için notlarını ve dosyalarını gözden geçirir. Gündelik okul çalışmasının gerisinde daha ciddi bir hazırlık bulunduğu anlaşılır."
+    },
+    {
+      "id": "scene-11",
+      "scene": 11,
+      "thread": "state",
+      "date": "10.09.1985",
+      "time": "04.37",
+      "title": "Kızıl Orda'da sabah",
+      "summary": "Ankara'daki Kızıl Orda'da devletin üst kademesine ait ayrı bir gündem açılır; anlatı okul çevresinden devlet merkezine geçer."
+    },
+    {
+      "id": "scene-12",
+      "scene": 12,
+      "thread": "state",
+      "date": "10.09.1985",
+      "time": "04.32",
+      "title": "Germania'da Ankara dosyası",
+      "summary": "Ulrich von Havel, Germania'daki görüşme trafiğine katılır. Türk İmparatorluğu ve Ankara hakkında yürütülen temaslar yeni bir boyut kazanır."
+    },
+    {
+      "id": "scene-13",
+      "scene": 13,
+      "thread": "oguz",
+      "date": "10.09.1985",
+      "time": "07.00",
+      "title": "Evdeki sabah konuşması",
+      "summary": "Oğuz, ailesiyle aynı kahvaltı masasındadır. Önceki günlerden taşıdığı sorular, babasının sözleriyle daha da belirginleşir."
+    },
+    {
+      "id": "scene-14",
+      "scene": 14,
+      "thread": "oguz",
+      "date": "10.09.1985",
+      "time": "",
+      "title": "Aynadaki düşünceler",
+      "summary": "Okuldaki kısa bir yalnızlık anında Oğuz, insanları ve kuralları kendi içinde tartar. Sayılarla açıklanabilen düzen ile insan davranışı arasındaki farkı düşünür."
+    },
+    {
+      "id": "scene-15",
+      "scene": 15,
+      "thread": "school",
+      "date": "10.09.1985",
+      "time": "09.40",
+      "title": "Tomris'in planı",
+      "summary": "Okul çevresindeki rekabet ve hazırlıklar yeni bir yön kazanır. Tomris, önündeki gelişmeleri kendi hesabına göre değerlendirmeye başlar."
+    },
+    {
+      "id": "scene-16",
+      "scene": 16,
+      "thread": "state",
+      "date": "10.09.1985",
+      "time": "14.50",
+      "title": "Uluğâh'ta karar masası",
+      "summary": "Selim Arkan ve devlet yöneticileri Uluğâh'ta bir araya gelir. İmparatorluğun farklı bölgelerine ve kurumlarına ait dosyalar masaya taşınır."
+    },
+    {
+      "id": "scene-17",
+      "scene": 17,
+      "thread": "state",
+      "date": "10.09.1985",
+      "time": "15.28",
+      "title": "Afrika raporu ve iç şüphe",
+      "summary": "Afrika'daki idari sorunlar, halkın güveni ve Alman propagandasının etkisi görüşülür. Toplantı, devletin kendi içindeki olası bir sızıntı şüphesine kadar uzanır."
+    },
+    {
+      "id": "scene-18",
+      "scene": 18,
+      "thread": "oguz",
+      "date": "10.09.1985",
+      "time": "16.13",
+      "title": "Okulda gündelik hayat",
+      "summary": "Dersler, arkadaşlıklar ve öğrencilerin birbirini tanıması sürer. Büyük gelişmelerin yanında okulun sıradan hayatı da kendi ritmini korur."
+    },
+    {
+      "id": "scene-19",
+      "scene": 19,
+      "thread": "state",
+      "date": "10.09.1985",
+      "time": "17.53",
+      "title": "Ay Programı dosyası",
+      "summary": "Kızıl Orda'da Ay Programı başlığı açılır. Devletin uzun vadeli teknoloji gündemi, kapalı bir dosya üzerinden ilerler."
+    },
+    {
+      "id": "scene-20",
+      "scene": 20,
+      "thread": "state",
+      "date": "10.09.1985",
+      "time": "13.20 · Germania",
+      "title": "Führerpalast'ta görüşmeler",
+      "summary": "Germania'daki Führerpalast'ta devletin yönü ve yönetim çevresindeki gelişmeler ele alınır. İki başkentteki paralel gündemler belirginleşir."
+    },
+    {
+      "id": "scene-21",
+      "scene": 21,
+      "thread": "oguz",
+      "date": "10.09.1985",
+      "time": "19.03",
+      "title": "Aile içindeki kırılma",
+      "summary": "Akşam evinde geçen konuşma, Oğuz'un babasına ve ailesinin içinde bulunduğu duruma dair sorularını derinleştirir."
+    },
+    {
+      "id": "scene-22",
+      "scene": 22,
+      "thread": "research",
+      "date": "11.09.1985",
+      "time": "01.18 · SFA-P",
+      "title": "Polaris'te gece toplantısı",
+      "summary": "Spitsbergen'deki SFA-P komuta makamında Reich'ın araştırma ve özel teknoloji çevresine ait yeni gelişmeler değerlendirilir."
+    },
+    {
+      "id": "scene-23",
+      "scene": 23,
+      "thread": "school",
+      "date": "11.09.1985",
+      "time": "02.37",
+      "title": "Tomris'in gece hazırlığı",
+      "summary": "Tomris, çalışma odasında yaklaşan okul yarışmasına hazırlanır. Takvimde beş gün kalmıştır; hazırlık artık somut bir plana dönüşür."
+    },
+    {
+      "id": "scene-24",
+      "scene": 24,
+      "thread": "oguz",
+      "date": "11.09.1985",
+      "time": "06.47",
+      "title": "Uykusuz bir sabah",
+      "summary": "Oğuz, gece boyunca dinlenemeden yeni güne başlar. Evde yaşananların etkisi okul gününe de taşınır."
+    },
+    {
+      "id": "scene-25",
+      "scene": 25,
+      "thread": "state",
+      "date": "11.09.1985",
+      "time": "09.20",
+      "title": "Kızıl Orda'nın kapalı dosyası",
+      "summary": "Selim Arkan ve yakın çalışma çevresi, imparatorluğun en hassas meselelerinden birini kapalı toplantıda ele alır."
+    },
+    {
+      "id": "scene-26",
+      "scene": 26,
+      "thread": "oguz",
+      "date": "11.09.1985",
+      "time": "08.57",
+      "title": "Sınıfa taşınan düşünceler",
+      "summary": "Oğuz okula döner; fakat evde yaşadıkları zihninden çıkmaz. Sınıftaki konuşmalar ve Aylin'le temas, bu iç gerilimin çevresinde ilerler."
+    },
+    {
+      "id": "scene-27",
+      "scene": 27,
+      "thread": "oguz",
+      "date": "11.09.1985",
+      "time": "09.02",
+      "title": "Dersin içindeki soru",
+      "summary": "Gülseren Aksoy'un Almanca dersinde sınıfın gündelik akışı sürerken Oğuz, içinde bulunduğu duruma başka bir açıdan yaklaşmaya başlar."
+    },
+    {
+      "id": "scene-28",
+      "scene": 28,
+      "thread": "state",
+      "date": "11.09.1985",
+      "time": "10.21",
+      "title": "Büyükelçilikte görüşme",
+      "summary": "Cengiz Atalay, İstanbul'daki Alman Büyükelçiliği'nde önemli bir temasın içindedir. İki devlet arasındaki ilişkinin kişisel bir yüzü görünür hâle gelir."
+    },
+    {
+      "id": "scene-29",
+      "scene": 29,
+      "thread": "state",
+      "date": "11.09.1985",
+      "time": "10.24",
+      "title": "Reichssaal'daki toplantı",
+      "summary": "Germania'nın İstanbul Büyükelçiliği'ndeki resmî kabul salonunda bir görüşme gerçekleşir. Reich içindeki güç ve bağlılık ilişkileri açığa çıkar."
+    },
+    {
+      "id": "scene-30",
+      "scene": 30,
+      "thread": "oguz",
+      "date": "11.09.1985",
+      "time": "10.49",
+      "title": "Bahçede yeniden yan yana",
+      "summary": "Oğuz ve arkadaşları okul bahçesinde yeniden bir araya gelir. Sabahın ağırlığı, kısa bir süreliğine yerini arkadaşlığa bırakır."
+    },
+    {
+      "id": "scene-31",
+      "scene": 31,
+      "thread": "research",
+      "date": "11.09.1985",
+      "time": "11.10 · Gök Kutup",
+      "title": "Buz kıtasındaki araştırma hattı",
+      "summary": "Anlatı, İstanbul ve Ankara'dan uzaklaşarak Antarktika'daki Gök Kutup merkezine geçer. Daha önce görünmeyen ayrı bir araştırma dünyası açılır."
+    },
+    {
+      "id": "scene-32",
+      "scene": 32,
+      "thread": "oguz",
+      "date": "11.09.1985",
+      "time": "11.23",
+      "title": "Sınıfa dönüş",
+      "summary": "Üsküdar'daki sınıfta ders devam eder. Alper ve İsmail'in sınıfa gelişi, arkadaş grubunda yeni sorular doğurur."
+    },
+    {
+      "id": "scene-33",
+      "scene": 33,
+      "thread": "state",
+      "date": "11.09.1985",
+      "time": "09.46 · Germania",
+      "title": "Ulrich'in dosyaları",
+      "summary": "Ulrich von Havel, Reich'ın resmî dosyalarını inceler ve mevcut bilgileri yeniden değerlendirir. Cengiz'in konumu da bu incelemenin parçasıdır."
+    },
+    {
+      "id": "scene-34",
+      "scene": 34,
+      "thread": "oguz",
+      "date": "11.09.1985",
+      "time": "12.08",
+      "title": "Tarih dersinde düzenin bedeli",
+      "summary": "Hüseyin Kutlu'nun tarih dersi, öğrencileri geçmişteki kararların sonuçları üzerine düşündürür. Oğuz'un zihninde dersin son cümlesi kalır."
+    },
+    {
+      "id": "scene-35",
+      "scene": 35,
+      "thread": "state",
+      "date": "11.09.1985",
+      "time": "11.49 · Germania",
+      "title": "Cengiz ve Mete arasında temas",
+      "summary": "Ulrich'in yürüttüğü arayış, Cengiz Atalay'la ilgili gelişmelere bağlanır. Cengiz ile Mete Kutlu arasında kurulan temas, bilgilerin Ankara'ya aktarılmasını sağlar."
+    },
+    {
+      "id": "scene-36",
+      "scene": 36,
+      "thread": "school",
+      "date": "11.09.1985",
+      "time": "13.49",
+      "title": "Tomris ve Asena'nın hazırlığı",
+      "summary": "Tomris İlter ve Asena Korkut, okul projeleri ve yaklaşan yarışma üzerine birlikte çalışır. Aylin'den gelecek rapor da planın parçasıdır."
+    },
+    {
+      "id": "scene-37",
+      "scene": 37,
+      "thread": "research",
+      "date": "11.09.1985",
+      "time": "16.29 · Gök Kutup",
+      "title": "Olağandışı hava kayıtları",
+      "summary": "Gök Kutup'taki toplantıda normal seyirle açıklanamayan hava olayları gündeme gelir. Merkez, gözlemlerin üst makamlara iletilmesini ister."
+    },
+    {
+      "id": "scene-38",
+      "scene": 38,
+      "thread": "oguz",
+      "date": "11.09.1985",
+      "time": "20.48",
+      "title": "Oğuz'un proje çizimleri",
+      "summary": "Oğuz, Gençlik, Teknoloji ve Tasarım Yarışması için tasarladığı cihazın çizimleri üzerinde çalışır. Evdeki aile konuşması, babası hakkındaki soruları yeniden açar."
+    },
+    {
+      "id": "scene-39",
+      "scene": 39,
+      "thread": "school",
+      "date": "11.09.1985",
+      "time": "21.17",
+      "title": "Tomris'e ulaşan rapor",
+      "summary": "Aylin'in hazırladığı dosya Tomris'e ulaşır. Asena'dan gelen mesajla birlikte, hava durumundaki olağandışılık da konuşmalarına girer."
+    },
+    {
+      "id": "scene-40",
+      "scene": 40,
+      "thread": "research",
+      "date": "11.09.1985",
+      "time": "21.52 · Gök Kutup",
+      "title": "Şiddetli yağış bildirimleri",
+      "summary": "Gök Kutup'a ülkenin farklı bölgelerinden beklenmedik sağanak yağış haberleri ulaşır. Merkez, önceden öngörülemeyen gelişmeyi incelemeye alır."
+    },
+    {
+      "id": "scene-41",
+      "scene": 41,
+      "thread": "state",
+      "date": "12.09.1985",
+      "time": "04.32",
+      "title": "Cengiz Ankara yolunda",
+      "summary": "Cengiz Atalay, ailesinden ayrılarak Ankara'ya gitmek üzere yola çıkar. Önünde, kapsamı henüz bütünüyle görünmeyen bir görev vardır."
+    },
+    {
+      "id": "scene-42",
+      "scene": 42,
+      "thread": "state",
+      "date": "12.09.1985",
+      "time": "05.10 · Germania",
+      "title": "Kırk yılın hesabı",
+      "summary": "Reinhard Falkenhorst, Germania'da üst düzey yöneticileri toplar. Reich'ın kırk yıllık dengesi ve bundan sonra izleyeceği yön tartışmaya açılır."
+    },
+    {
+      "id": "scene-43",
+      "scene": 43,
+      "thread": "state",
+      "date": "12.09.1985",
+      "time": "06.17",
+      "title": "Havalimanından gelen arama",
+      "summary": "Ankara uçağını bekleyen Cengiz, Mete Kutlu'yla bağlantı kurar. Yolculuk, iki kurum arasındaki haberleşmenin yeni bir halkasına dönüşür."
+    },
+    {
+      "id": "scene-44",
+      "scene": 44,
+      "thread": "oguz",
+      "date": "12.09.1985",
+      "time": "07.33",
+      "title": "Kahvaltı masasındaki boş sandalye",
+      "summary": "Oğuz, sabah kahvaltısında babasının yerinin boş olduğunu görür. Cengiz'in gidişi, evdeki herkes için farklı bir anlam taşır."
+    },
+    {
+      "id": "scene-45",
+      "scene": 45,
+      "thread": "school",
+      "date": "12.09.1985",
+      "time": "08.23",
+      "title": "Tomris müzakereye hazırlanıyor",
+      "summary": "Tomris, Şarkın Bloğu'nun başkanı olarak günün müzakeresine hazırlanır. Alper'in hamlelerini ve kendi açılışını önceden tartar."
+    },
+    {
+      "id": "scene-46",
+      "scene": 46,
+      "thread": "school",
+      "date": "12.09.1985",
+      "time": "08.25",
+      "title": "İsmail'in kendi hedefi",
+      "summary": "İsmail, müzakere gününe hazırlanırken okul içindeki rolünün ötesinde sorumluluklar üstlenmeyi düşünür."
+    },
+    {
+      "id": "scene-47",
+      "scene": 47,
+      "thread": "school",
+      "date": "12.09.1985",
+      "time": "09.03",
+      "title": "Alper ve İsmail yola çıkıyor",
+      "summary": "Alper, okulundaki görüşmesini tamamlar; geciken İsmail'le buluşarak Hilalifiyet Merkezi'ne doğru yola çıkar."
+    },
+    {
+      "id": "scene-48",
+      "scene": 48,
+      "thread": "school",
+      "date": "12.09.1985",
+      "time": "09.58",
+      "title": "Hilalifiyet Merkezi'nde buluşma",
+      "summary": "Şarkın ve İrfan bloklarının temsilcileri Hilalifiyet Merkezi'nde karşı karşıya gelir. Müzakere öncesindeki resmî hazırlık başlar."
+    },
+    {
+      "id": "scene-49",
+      "scene": 49,
+      "thread": "school",
+      "date": "12.09.1985",
+      "time": "11.02",
+      "title": "Ön muayene",
+      "summary": "Temsilciler, genel kurul öncesinde sağlık biriminde kontrollerden geçirilir. Salonun kapıları açılmadan önce son hazırlıklar tamamlanır."
+    },
+    {
+      "id": "scene-50",
+      "scene": 50,
+      "thread": "school",
+      "date": "12.09.1985",
+      "time": "11.24",
+      "title": "İstişare ve Müzakere Salonu",
+      "summary": "Genel kurul başlar. İlk söz Tomris'e geçer; Alper, önündeki not defterine tek kelime yazar: Otorite."
+    }
+  ],
+  "connections": [
+    {
+      "from": "scene-37",
+      "to": "scene-39",
+      "kind": "cross",
+      "label": "Hava olaylarına ilişkin haberin diğer hatta yansıması"
+    },
+    {
+      "from": "scene-37",
+      "to": "scene-40",
+      "kind": "cross",
+      "label": "Gök Kutup gözlemlerinin devamı"
+    },
+    {
+      "from": "scene-38",
+      "to": "scene-41",
+      "kind": "cross",
+      "label": "Cengiz'in evden ayrılışı"
+    },
+    {
+      "from": "scene-41",
+      "to": "scene-44",
+      "kind": "cross",
+      "label": "Cengiz'in gidişinin Oğuz'un evine yansıması"
+    },
+    {
+      "from": "scene-35",
+      "to": "scene-43",
+      "kind": "cross",
+      "label": "Cengiz–Mete hattının sürmesi"
+    },
+    {
+      "from": "scene-06",
+      "to": "scene-47",
+      "kind": "cross",
+      "label": "Alper ve İsmail'in okuldan müzakereye uzanan hattı"
+    },
+    {
+      "from": "scene-45",
+      "to": "scene-48",
+      "kind": "cross",
+      "label": "Tomris'in hazırlığından merkezdeki buluşmaya"
+    },
+    {
+      "from": "scene-47",
+      "to": "scene-48",
+      "kind": "cross",
+      "label": "İrfan temsilcilerinin merkeze gelişi"
+    }
+  ]
+}
