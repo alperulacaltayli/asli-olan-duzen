@@ -58,7 +58,7 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{col
 .story-graph-viewport{height:clamp(570px,72vh,900px);position:relative;overflow:hidden;touch-action:none;cursor:grab}
 .story-graph-viewport.is-panning{cursor:grabbing}
 .story-graph{display:block;width:100%;height:100%;user-select:none;touch-action:none;overflow:hidden}
-.story-graph-background{fill:transparent}
+.story-graph-background{pointer-events:none}
 .story-graph-edge{stroke:rgba(174,190,180,.22);stroke-width:1.15;vector-effect:non-scaling-stroke;fill:none}
 .story-graph-edge-cross{stroke:rgba(201,170,121,.62);stroke-width:1.55;stroke-dasharray:5 5}
 .story-graph-edge.is-highlighted{stroke:rgba(232,220,193,.8);stroke-width:2.1}
