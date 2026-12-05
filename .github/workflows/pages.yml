@@ -41,6 +41,7 @@ jobs:
           node --check assets/js/audio.js
           node --check assets/js/site-search.js
           node --check assets/js/file-center.js
+          node --check assets/js/story-tree.js
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -71,6 +72,13 @@ jobs:
           videos = json.loads(Path("dist/videos.json").read_text(encoding="utf-8"))
           audio = json.loads(Path("dist/audio.json").read_text(encoding="utf-8"))
           html = Path("dist/index.html").read_text(encoding="utf-8")
+          story = json.loads(Path("dist/story-development.json").read_text(encoding="utf-8"))
+          story_page = Path("dist/hikaye-gelisimi.html")
+          assert story_page.is_file(), "Hikâye gelişimi sayfası dist içine kopyalanmadı"
+          assert Path("dist/assets/js/story-tree.js").is_file(), "Hikâye ağacı betiği bulunamadı"
+          assert Path("dist/assets/css/story-tree.css").is_file(), "Hikâye ağacı stili bulunamadı"
+          assert len(story.get("nodes", [])) == 50, "Hikâye ağacı 50 sahne içermiyor"
+          assert len(story.get("threads", [])) == 4, "Hikâye ağacının hikâye hatları eksik"
           assert Path("dist/404.html").is_file(), "Özel 404 sayfası dist içine kopyalanmadı"
           assert Path("dist/assets/js/site-search.js").is_file(), "Merkezî arama betiği bulunamadı"
           for page in ("index.html", "galeri.html", "sesler.html", "dosya-merkezi.html"):
