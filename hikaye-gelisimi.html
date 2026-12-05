@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111514">
+  <meta name="description" content="Aslı Olan Düzen romanındaki mevcut gelişmeleri, karakter ve olay hatları arasındaki bağlantılarla keşfet.">
+  <title>Hikâye Gelişimi — Aslı Olan Düzen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=EB+Garamond:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/story-tree.css?v=20261205-storytree">
+  <script src="assets/js/story-tree.js?v=20261205-storytree" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <header class="story-header">
+    <div class="story-shell story-header-inner">
+      <a class="story-brand" href="index.html" aria-label="Aslı Olan Düzen ana sayfa">
+        <span class="story-brand-mark">AOD</span>
+        <span>ASLI OLAN <b>DÜZEN</b></span>
+      </a>
+      <nav class="story-header-nav" aria-label="Sayfa gezinme">
+        <a href="index.html#evren">EVREN ARŞİVİ</a>
+        <a href="index.html#roman">ROMAN</a>
+        <a href="https://www.inkitt.com/stories/1870699" target="_blank" rel="noopener noreferrer">INKITT ↗</a>
+        <a class="story-back-link" href="index.html">← ANA SAYFA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="story-shell">
+    <section class="story-hero">
+      <p class="story-eyebrow">ASLI OLAN DÜZEN / ANLATI HARİTASI</p>
+      <h1>Hikâyenin<br><em>gelişim çizgisi.</em></h1>
+      <p class="story-intro">Romanın mevcut metninde yaşanan gelişmeler, birbirine temas eden olay ve karakter hatları üzerinden izlenebilir. Her nokta bir sahneyi temsil eder; bağlantılar ise hikâyenin farklı kollarının nerede kesiştiğini gösterir.</p>
+      <div class="story-meta-grid" aria-label="Hikâye haritası kapsamı">
+        <div class="story-meta-card"><span>METİN KAPSAMI</span><strong id="story-scene-count">50</strong><small>mevcut sahne</small></div>
+        <div class="story-meta-card"><span>GELİŞİM NOKTASI</span><strong id="story-point-count">50</strong><small>izlenebilir kayıt</small></div>
+        <div class="story-meta-card"><span>SON KAYIT</span><strong>12.09.1985</strong><small>yerel saat 11.24</small></div>
+      </div>
+    </section>
+
+    <section class="story-map-section" aria-labelledby="story-map-title">
+      <div class="story-section-heading">
+        <div>
+          <p class="story-eyebrow">01 / BAĞLANTI AĞI</p>
+          <h2 id="story-map-title">Hikâye <em>ağacı</em></h2>
+        </div>
+        <p class="story-section-note">Noktaları seçerek sahne özetini aç. Haritayı sağa doğru kaydırarak her hattın devamını incele.</p>
+      </div>
+
+      <div class="story-controls">
+        <label class="story-search">
+          <span>GELİŞME ARA</span>
+          <input id="story-search" type="search" placeholder="Karakter, olay veya sahne ara..." autocomplete="off">
+        </label>
+        <label class="story-filter">
+          <span>HİKÂYE HATTI</span>
+          <select id="story-filter"><option value="">Tüm hikâye hatları</option></select>
+        </label>
+        <button class="story-reset" id="story-reset" type="button">TÜMÜNÜ GÖSTER</button>
+      </div>
+
+      <div class="story-legend" aria-label="Bağlantı açıklaması">
+        <span><i class="legend-line"></i> Aynı hikâye hattındaki devam</span>
+        <span><i class="legend-line legend-line-cross"></i> Farklı hatlar arasındaki kesişme</span>
+        <span><i class="legend-dot"></i> Seçilebilir sahne noktası</span>
+      </div>
+
+      <div class="story-map-frame">
+        <div class="story-map-scroll" id="story-map-scroll" tabindex="0" aria-label="Yatay kaydırılabilir hikâye ağacı">
+          <div class="story-tree-content" id="story-tree-content">
+            <svg class="story-connections" id="story-connections" aria-hidden="true"></svg>
+            <div class="story-lanes" id="story-lanes">
+              <p class="story-loading">Hikâye kayıtları yükleniyor...</p>
+            </div>
+          </div>
+        </div>
+        <div class="story-map-footer">
+          <span id="story-visible-count">50 / 50 SAHNE GÖSTERİLİYOR</span>
+          <span>YATAY KAYDIRMA: SHIFT + FARE TEKERLEĞİ VEYA ALT KAYDIRMA ÇUBUĞU</span>
+        </div>
+      </div>
+
+      <article class="story-detail" id="story-detail" aria-live="polite">
+        <div class="story-detail-empty">
+          <span class="story-detail-mark">AOD / 1985</span>
+          <p>Bir gelişme noktası seç.</p>
+          <small>Seçtiğin sahnenin özeti ve hikâye içindeki bağlantıları burada gösterilecek.</small>
+        </div>
+      </article>
+    </section>
+
+    <section class="story-reading-note">
+      <p class="story-eyebrow">02 / OKUMA NOTU</p>
+      <h2>Birbirine değen<br><em>izler.</em></h2>
+      <p>Her hat kendi içinde ilerler. Bir karakterin başka bir olayla yalnızca aynı tarihte bulunması, iki olayın birbirine bağlandığı anlamına gelmez. Haritadaki kesişmeler; ortak kişiler, doğrudan sonuçlar veya metinde açıkça kurulan ilişkiler üzerinden gösterilir.</p>
+      <p class="story-reading-status" id="story-coverage-note">Bu harita, mevcut çalışma metninin ön izlemesidir.</p>
+    </section>
+  </main>
+
+  <footer class="story-footer">
+    <div class="story-shell story-footer-inner">
+      <span>ASLI OLAN DÜZEN / HİKÂYE GELİŞİMİ</span>
+      <a href="index.html">ANA SAYFAYA DÖN ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
