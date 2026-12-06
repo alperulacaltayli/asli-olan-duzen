@@ -226,7 +226,7 @@
 
   const categoryIcon = (id) => ({
     chronology: "◈", technology: "⌘", geography: "⌖",
-    institutions: "⌂", characters: "✦", society: "⌂", media: "▤", documents: "▧", "personal-records": "✎"
+    institutions: "⌂", characters: "✦", society: "⌂", media: "▤", documents: "▧", "personal-records": "✎", developments: "⚖"
   })[id] || "▤";
 
   const renderCategories = () => {
