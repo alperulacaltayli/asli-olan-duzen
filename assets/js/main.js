@@ -150,7 +150,7 @@
   const findNode = (nodes, id) => allNodes(nodes).find((node) => node.id === id) || null;
 
   const COUNTRY_CHOOSER_CATEGORY_IDS = new Set([
-    "institutions", "technology", "characters", "society", "media", "documents", "personal-records"
+    "institutions", "technology", "characters", "society", "media", "documents", "personal-records", "developments"
   ]);
 
   // The same JSON setting is read by the site builder to keep closed records out of public data.
