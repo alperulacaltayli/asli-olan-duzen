@@ -4556,6 +4556,32 @@
       ]
     },
     {
+      "id": "developments",
+      "title": "Tarihsel Gelişmeler ve Saflaşmalar",
+      "description": "Romanın belirleyici tarihleri, siyasi müzakereleri ve karşı karşıya gelen mektep blokları.",
+      "view": "tree",
+      "label": "SİYASİ GELİŞMELER",
+      "order": 15,
+      "nodes": [
+        {
+          "id": "developments-12-eylul-1985-son-soz-muzakeresi-md",
+          "path": "12-eylul-1985-son-soz-muzakeresi.md",
+          "sourceName": "12-eylul-1985-son-soz-muzakeresi",
+          "title": "İrfan ve Şarkın Bloğu — Son Söz Müzakeresi",
+          "date": "12 Eylül 1985",
+          "summary": "Hilalifiyet Merkezi'nde iki blok, mekteplerin ortak geleceğini ve son sözün hangi iradeye dayanacağını tartışmak üzere karşı karşıya gelir.",
+          "content": "# İrfan ve Şarkın Bloğu — Son Söz Müzakeresi\n\n**Tarih:** 12 Eylül 1985  \n**Yer:** İstanbul — Fatih — Hilalifiyet Merkezi, İstişare ve Müzakere Salonu\n\n## Gelişmenin özeti\n\nİstanbul'daki mekteplerin geleceğini ilgilendiren bu oturumda, uzun süredir ayrı saflarda hareket eden iki blok aynı müzakere masasında buluşur. Tartışma, yalnızca kimin sözüne öncelik verileceğiyle sınırlı değildir: ortak kararların nasıl alınacağı, mekteplerin kendi iradelerini ne ölçüde koruyacağı ve kurulacak düzenin hangi temele dayanacağı da masadadır.\n\nİlk sözlerden itibaren iki farklı anlayış belirginleşir. Her iki taraf da düzenin devamını savunur; ancak bu düzenin nasıl kurulacağı konusunda aynı noktadan hareket etmez. Başkanların her cümlesi, yalnızca kendi görüşlerini değil, arkalarında duran mekteplerin beklentilerini de temsil eder.\n\nMüzakere ilerledikçe konu, iki liderin karşılıklı hitabını aşarak bütün mekteplerin geleceğine uzanır. Salondaki her temsilcinin tutumu, kurulacak dengenin yönünü değiştirebilecek niteliktedir.\n\nO gün verilecek sözlerin hangi sonuçlara ulaşacağı ve tarafların kendi çizgilerinden ne ölçüde uzaklaşacağı ise şimdilik açıkta kalır.\n\n## Karşı karşıya gelen saflar\n\n### İRFAN BLOĞU\n\n**Başkan:** Alper Ulaç Altaylı  \n**Merkez mektep:** Üsküdar Milli İlim ve İrfan Mektebi\n\n**Bilinen müttefik alt mektepler:**\n- Kadıköy İleri Sanayi ve Askerî İdadi\n- Beyoğlu Fen ve Havacılık Akademisi\n- Ümraniye Anadolu İrfan Mektebi\n\nİrfan tarafı, ortak kararların mekteplerin iştirakiyle meşruiyet kazanmasını ve her mektebin kendi iç nizamını korurken müşterek meselelerde birlikte hareket etmesini savunur.\n\n### ŞARKIN BLOĞU\n\n**Başkan:** Tomris İlter  \n**Merkez mektep:** İstanbul Şarkın İlim ve Teknoloji Mektebi\n\n**Bilinen müttefik alt mektepler:**\n- Beşiktaş Siyasi ve Teknolojik Bilimler\n- Fatih Klasik Edebiyat ve Hukuk\n- Bakırköy Teknik Araştırma İdadisi\n\nŞarkın tarafı, ortak düzenin devamı için karar merciinin ve son hükmün açık biçimde belirlenmesi gerektiğini öne çıkarır.\n\n## Müzakerenin temel ayrılığı\n\nİki tarafın ayrıştığı başlıca mesele, otoritenin varlığı değil; otoritenin hangi iradeye dayanacağıdır. Bir tarafta müşterek katılım ve mekteplerin temsil hakkı, diğer tarafta ortak hükmün açıklığı ve uygulanabilirliği öne çıkar.\n\nBu kayıt, müzakerenin bütün ayrıntılarını veya nihai sonucunu açıklamaz. Yalnızca 12 Eylül 1985'te karşı karşıya gelen safları ve tartışmanın ana eksenini gösterir.",
+          "order": 1,
+          "aliases": [],
+          "children": [],
+          "links": [],
+          "country": "turkish",
+          "categoryId": "developments",
+          "ancestors": []
+        }
+      ]
+    },
+    {
       "id": "personal-records",
       "title": "Kişisel Arşivler",
       "description": "Karakterlerin ajandaları, günlükleri ve not defterleri. Kayıtlar ülke arşivine, karakter grubuna ve kişiye göre ayrılır.",
