@@ -25,10 +25,10 @@ O gün verilecek sözlerin hangi sonuçlara ulaşacağı ve tarafların kendi ç
 
 ## Karşı karşıya gelen saflar
 
-<escape>### İRFAN BLOĞU</escape>
+### İRFAN BLOĞU
 
 **Başkan:** Alper Ulaç Altaylı  
-**Merkez mektep:** Üsküdar Millî İlim ve İrfan Mektebi
+**Merkez mektep:** Üsküdar Milli İlim ve İrfan Mektebi
 
 **Bilinen müttefik alt mektepler:**
 - Kadıköy İleri Sanayi ve Askerî İdadi
@@ -37,7 +37,7 @@ O gün verilecek sözlerin hangi sonuçlara ulaşacağı ve tarafların kendi ç
 
 İrfan tarafı, ortak kararların mekteplerin iştirakiyle meşruiyet kazanmasını ve her mektebin kendi iç nizamını korurken müşterek meselelerde birlikte hareket etmesini savunur.
 
-<escape>### ŞARKIN BLOĞU</escape>
+### ŞARKIN BLOĞU
 
 **Başkan:** Tomris İlter  
 **Merkez mektep:** İstanbul Şarkın İlim ve Teknoloji Mektebi
